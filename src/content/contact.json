@@ -20,5 +20,7 @@
     "required": "This field is required.",
     "invalidEmail": "Please enter a valid email.",
     "generic": "Something went wrong. Please try again."
-  }
+  },
+  "photo": "/images/contact-photo.jpg",
+  "photoAlt": "Beekeepers inspecting hives on location"
 }

@@ -1,8 +1,8 @@
 # Pages CMS (https://pagescms.org): edits the JSON files in src/content/.
 # Layout, sizes and animation stay in the code; only texts, links and colors are editable here.
 media:
-  input: public/video
-  output: /video
+  input: public
+  output: /
 
 content:
   - name: films
@@ -69,6 +69,8 @@ content:
     path: src/content/about.json
     fields:
       - { name: paragraphs, label: "Paragraphs (in order)", type: text, list: true }
+      - { name: photo, label: Photo, type: image }
+      - { name: photoAlt, label: "Photo description (for screen readers)", type: string }
 
   - name: contact
     label: Contact
@@ -86,6 +88,8 @@ content:
           - { name: organization, label: Organization field, type: string }
           - { name: message, label: Message field, type: string }
           - { name: requiredLabel, label: Text next to required fields, type: string }
+      - { name: photo, label: Photo, type: image }
+      - { name: photoAlt, label: "Photo description (for screen readers)", type: string }
       - { name: sendButton, label: Send button, type: string }
       - { name: success, label: "Message after sending (2 lines)", type: string, list: true }
       - name: errors
@@ -95,3 +99,28 @@ content:
           - { name: required, label: Required field, type: string }
           - { name: invalidEmail, label: Invalid email, type: string }
           - { name: generic, label: Generic error, type: string }
+
+  - name: footer
+    label: Footer
+    type: file
+    path: src/content/footer.json
+    fields:
+      - { name: tagline, label: "Tagline (2 lines; the break is used on phones)", type: string, list: true }
+      - { name: copyright, label: "Copyright lines (one per line)", type: string, list: true }
+      - { name: instagramLabel, label: Instagram link text (desktop), type: string }
+      - { name: instagramUrl, label: Instagram link, type: string }
+      - { name: email, label: Email address (shown and used for the mailto link), type: string }
+      - name: newsletter
+        label: Newsletter form
+        type: object
+        fields:
+          - { name: heading, label: "Heading (2 lines)", type: string, list: true }
+          - { name: placeholderShort, label: Placeholder (phone and tablet), type: string }
+          - { name: placeholderLong, label: Placeholder (desktop), type: string }
+          - { name: success, label: Message after joining, type: string }
+          - name: errors
+            label: Error messages
+            type: object
+            fields:
+              - { name: required, label: Required field, type: string }
+              - { name: invalidEmail, label: Invalid email, type: string }

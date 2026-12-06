@@ -1,7 +1,6 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import iconBaile from '../assets/icon-santa-luz-40.svg'
-import btsImage2 from '../assets/About/bee-project-bts-2.jpg'
 import aboutContent from '../content/about.json'
 
 // The paragraphs live in src/content/about.json (edited from the CMS). Previous version: backups/About.before-json.jsx
@@ -40,8 +39,8 @@ export default function About() {
       <section className="mt-[60px] w-full px-[32px] max-[430px]:px-[24px] lg:max-[1318px]:px-[min(8.33%,max(calc(8.54vw_-_11.5px),calc(15.9vw_-_99.8px)))] min-[1319px]:px-[clamp(75px,calc(110px_-_0.2893_*_(100vw_-_1319px)),110px)]">
         <div className="mx-auto w-full max-w-[1200px] min-[1319px]:max-w-[1290px]">
           <img
-            src={btsImage2}
-            alt="Three beekeepers in protective suits working among hives in the hills"
+            src={aboutContent.photo}
+            alt={aboutContent.photoAlt}
             className="aspect-[959/469] max-[465px]:aspect-[2.035] lg:aspect-[1217/625] w-full rounded-[7px] object-cover object-[center_60%]"
           />
         </div>

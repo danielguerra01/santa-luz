@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import btsImage3 from '../assets/Contact/bee-project-bts-3.jpg'
 import sendButtonDefault from '../assets/Contact/send-button-v2.svg'
 import emailDefault from '../assets/Contact/Desktop/States/email-default-v2.svg'
 import emailHover from '../assets/Contact/Desktop/States/email-hover-v2.svg'
@@ -329,8 +328,8 @@ export default function Contact() {
           </div>
 
           <img
-            src={btsImage3}
-            alt="Beekeepers inspecting hives on location"
+            src={contactContent.photo}
+            alt={contactContent.photoAlt}
             className="aspect-[736/360] max-[465px]:aspect-[2.035] w-full shrink-0 object-cover rounded-[7px] lg:aspect-[563/629.8] lg:max-[1407px]:max-w-[563px] min-[1408px]:max-w-[clamp(563px,calc(563px_+_0.7438_*_(100vw_-_1319px)),653px)] lg:rounded-[10.198px]"
           />
         </div>

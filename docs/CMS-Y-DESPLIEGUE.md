@@ -3,11 +3,14 @@
 Cómo funciona, en una línea: **alguien edita un texto en Pages CMS → se guarda en GitHub → GitHub compila el sitio y lo sube a Hostinger solo (1–3 min).**
 
 ## Qué se edita desde el CMS y qué no
-- **Sí:** textos, links de Vimeo, nombres, colores y fotos de póster de las películas (`src/content/films.json`); los textos de Services (`src/content/services.json`), los párrafos de About (`src/content/about.json`) y los textos de Contact (`src/content/contact.json`: título, etiquetas del formulario, mensajes).
-- **No (se cambia en el código):** diseño, tamaños, animaciones, el Footer, las fotos de About y Contact, la animación del landing y sus títulos.
+- **Sí:** textos, links de Vimeo, nombres, colores y fotos de póster de las películas (`src/content/films.json`); los textos de Services (`src/content/services.json`), los párrafos de About (`src/content/about.json`) los textos de Contact (`src/content/contact.json`: título, etiquetas del formulario, mensajes), los textos del Footer (`src/content/footer.json`) y las fotos de About y Contact.
+- **No (se cambia en el código):** diseño, tamaños, animaciones, los íconos y logos, la animación del landing y sus títulos.
 - **Videos:** son muy pesados para GitHub. Se suben a mano a `public_html/video` (File Manager o FileZilla). Después, en el CMS se escribe su nombre (`/video/nombre.mp4`).
 
 - **Ojo con el email de Contact:** cambiarlo en el CMS cambia solo el que se *muestra* y el link `mailto:`. El correo que **recibe** los avisos del formulario está en `config.php` del servidor (`notify_email`) y se cambia ahí.
+
+- **Fotos:** viven en `public/images/` (About y Contact) y los pósters en `public/video/`. En el CMS se sube una foto nueva y se elige. Conviene que pesen menos de 1 MB (JPG, unos 2000 px de ancho). El navegador guarda las fotos hasta 1 día, así que un cambio puede tardar en verse.
+- **Newsletter del Footer:** hoy el formulario no guarda los correos en ningún lado (solo muestra "Thank you for joining!"). Falta conectarlo a una base de datos o a un servicio de correo.
 
 ## Configuración inicial (una sola vez)
 1. **GitHub:** crea una cuenta y un repositorio **privado** vacío (por ejemplo `santa-luz`). No marques "Add README".

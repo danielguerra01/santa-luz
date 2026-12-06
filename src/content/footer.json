@@ -1,0 +1,27 @@
+{
+  "tagline": [
+    "Shaping Stories From",
+    "the Ground Up"
+  ],
+  "copyright": [
+    "© 2026",
+    "SANTA LUZ LLC.",
+    "All Rights Reserved."
+  ],
+  "instagramUrl": "https://www.instagram.com/santaluz.stl/",
+  "instagramLabel": "Instagram",
+  "email": "hello@santaluzfilms.com",
+  "newsletter": {
+    "heading": [
+      "Join our monthly",
+      "newsletter"
+    ],
+    "placeholderShort": "Email Address",
+    "placeholderLong": "Type your email to join our monthly newsletter!",
+    "success": "Thank you for joining!",
+    "errors": {
+      "required": "This field is required.",
+      "invalidEmail": "Please enter a valid email."
+    }
+  }
+}

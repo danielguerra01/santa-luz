@@ -6,6 +6,8 @@ import arrowDefault from '../assets/newsletter-arrow-default.svg'
 import arrowHover from '../assets/newsletter-arrow-hover.svg'
 import arrowOrange from '../assets/newsletter-arrow-orange.svg'
 
+import footerContent from '../content/footer.json'
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/
 
 export default function NewsletterSignup() {
@@ -40,9 +42,9 @@ export default function NewsletterSignup() {
 
   const errorMessage =
     invalid === 'blank'
-      ? 'This field is required.'
+      ? footerContent.newsletter.errors.required
       : invalid === 'format'
-        ? 'Please enter a valid email.'
+        ? footerContent.newsletter.errors.invalidEmail
         : null
 
   function handleChange(e) {
@@ -86,7 +88,7 @@ export default function NewsletterSignup() {
       )}
       {joined && (
         <p className="absolute inset-x-0 bottom-full mb-[10px] max-[430px]:top-full max-[430px]:bottom-auto max-[430px]:mt-[10px] max-[430px]:mb-0 px-5 font-space-grotesk text-[15px] tracking-[3.75px] whitespace-nowrap text-[#fff6e7]">
-          Thank you for joining!
+          {footerContent.newsletter.success}
         </p>
       )}
       <div
@@ -102,8 +104,8 @@ export default function NewsletterSignup() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex items-center px-[21.5px] pr-14 max-[465px]:px-[4.53cqw] max-[465px]:pr-[14cqw] lg:px-6 font-space-grotesk text-[17px] max-[465px]:text-[min(17px,4.645cqw)] font-medium whitespace-nowrap text-[#4b2323]"
         >
-          <span className="lg:hidden">Email Address</span>
-          <span className="hidden lg:inline">Type your email to join our monthly newsletter!</span>
+          <span className="lg:hidden">{footerContent.newsletter.placeholderShort}</span>
+          <span className="hidden lg:inline">{footerContent.newsletter.placeholderLong}</span>
         </p>
       )}
       {/* Real input drives focus, typing, autofill and form submission, but its own
