@@ -1,0 +1,50 @@
+# Builds the site and uploads it to Hostinger every time `main` changes
+# (a push, or an edit saved from Pages CMS). Setup steps: docs/CMS-Y-DESPLIEGUE.md
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      # The contact form's PHP goes to /api. config.php (passwords) is never in the repo;
+      # the one on the server is left alone.
+      - name: Add the PHP API to the build
+        run: |
+          mkdir -p dist/api
+          rsync -a --exclude 'config.php' --exclude 'dev-mock-server.js' --exclude 'schema.sql' server/ dist/api/
+
+      - name: Upload to Hostinger (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          # Never touch these on the server: videos (uploaded by hand, too big for GitHub)
+          # and the API's real credentials.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            video/**
+            api/config.php

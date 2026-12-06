@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- Santa Luz: nothing heavy or secret goes to GitHub ---
+# Videos are uploaded straight to Hostinger (public_html/video); the repo only keeps the small posters.
+public/video/*.mp4
+# Server credentials never leave the server / this Mac.
+server/config.php
+# Local-only folders: snapshots, generated packages, tools, editor/agent state.
+backups/
+deploy/
+tools/
+.claude/
+*.zip

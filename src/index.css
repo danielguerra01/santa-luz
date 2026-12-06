@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+/* Serif candidates supplied by the user (Caudex + Rosarivo, SIL OFL; licences in
+   public/fonts). The site's serif is whichever is first in --font-gambarino below
+   (a one-line switch). Gambarino stays as the fallback. Previous version:
+   backups/index.before-caudex.css */
+@font-face { font-family: "Caudex"; src: url("/fonts/Caudex-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caudex"; src: url("/fonts/Caudex-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Caudex"; src: url("/fonts/Caudex-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caudex"; src: url("/fonts/Caudex-BoldItalic.ttf") format("truetype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Rosarivo"; src: url("/fonts/Rosarivo-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rosarivo"; src: url("/fonts/Rosarivo-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+
+@theme {
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-instrument-serif: "Instrument Serif", serif;
+  --font-inter: "Inter", sans-serif;
+  --font-gambarino: "Caudex", "Gambarino", serif; /* DECIDED 2026-12-02: Caudex (Rosarivo also available in public/fonts) */
+  --animate-caret-blink: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Fixed site header that flips between cream and dark ink to stay legible on
+   whatever backdrop is behind it (same idea as gehlpeople.com). Pages with a
+   light section set data-header-tone="dark" on <html>; --hdr-dark animates
+   0 <-> 1 with the same 1s curve as the backdrop color wash. */
+@property --hdr-dark {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* 1 while the bar sits on the orange brand color (data-header-tone="orange"):
+   there the CTA's orange outline would vanish, so it flips to cream. */
+@property --hdr-orange {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.site-header {
+  transition:
+    --hdr-dark 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+    --hdr-orange 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* The bar's colour (was on .site-header itself; moved to this child so iOS Safari doesn't
+   tint its bars with it). Same colour and same fade as before. */
+.site-header-bg {
+  background-color: var(--header-bg, transparent);
+  transition: background-color var(--header-bg-duration, 1s) cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+:root[data-header-tone="dark"] .site-header {
+  --hdr-dark: 1;
+}
+
+:root[data-header-tone="orange"] .site-header {
+  --hdr-orange: 1;
+}
+
+/* Theme (inverted): cream paper (#fff6e7) with brown ink (#4b2323). Header
+   art and text are brown by default; over the landing video (.on-video) they
+   are whitened back. Previous dark theme: backups/before-brown-theme-src. */
+
+/* CTA outline: orange; on the orange bar it turns white. */
+.hdr-cta-outline {
+  filter: url(#hdr-ring);
+  transition:
+    filter 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 200ms ease-in-out;
+}
+
+:root[data-header-tone="orange"] .hdr-cta-outline {
+  filter: url(#hdr-ring) brightness(0) invert(0.92) sepia(0.247);
+}
+
+/* Hover blob on the orange bar: cream #fff6e7 (with an orange label). The
+   filter chain `brightness(0) invert(.92) sepia(.247)` turns any art into
+   #fff6e7 (255,246,231), the site's cream, not pure white. */
+.hdr-cream {
+  filter: brightness(0) invert(0.92) sepia(0.247);
+}
+
+:root[data-header-tone="orange"] .hdr-hover-default,
+:root:not([data-header-tone="orange"]) .hdr-hover-orange {
+  display: none;
+}
+
+.hdr-hover-text {
+  color: #fff6e7;
+}
+
+:root[data-header-tone="orange"] .hdr-hover-text {
+  color: #f75737;
+}
+
+.hdr-fg {
+  color: #4b2323;
+}
+
+/* Header text: brown, exactly #fff6e7 on the orange backdrop (a direct 1s colour
+   transition with the same curve as the page's colour wash) and over the landing video. Text uses real colour, not the
+   .hdr-img filter, so it is the exact cream. */
+.hdr-ink {
+  color: #4b2323;
+  transition:
+    color 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 200ms ease-in-out;
+}
+
+:root[data-header-tone="orange"] .hdr-ink {
+  color: #fff6e7;
+}
+
+.on-video .hdr-ink {
+  color: #fff6e7;
+}
+
+/* Brown header art and text turn white while the backdrop is orange (the
+   value animates 0 -> 1 with the page's colour wash). */
+.hdr-img {
+  filter: none;
+  transition:
+    filter 1s cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 200ms ease-in-out;
+}
+
+:root[data-header-tone="orange"] .hdr-img {
+  filter: brightness(0) invert(0.92) sepia(0.247);
+}
+
+:root[data-header-tone="orange"] .site-header {
+  --toggle-color: #fff6e7;
+}
+
+/* Header over the landing video: brown art/text back to cream-white. */
+.on-video {
+  --toggle-color: #fff6e7;
+}
+
+.on-video .hdr-img {
+  filter: brightness(0) invert(0.92) sepia(0.247);
+}
+
+/* LET'S TALK on hover over the landing video: the orange blob with a cream
+   label (as before the theme change), not the whitened blob. */
+.on-video .hdr-hover-default {
+  filter: none;
+}
+
+.on-video .hdr-hover-text {
+  color: #fff6e7;
+}
+
+/* The page itself is the site's cream on every page, so whatever shows
+   behind the browser's own bars (iOS status bar / Safari toolbar) and during
+   overscroll is cream, like the landing. Films and Services still draw their
+   color wash on a fixed layer above this; --header-bg now only drives the
+   desktop header bar. (Previously the page followed --header-bg, which tinted
+   the iPhone bars with each section's color; that version is in
+   backups/index.before-black-html.css.) */
+html {
+  background-color: #fff6e7;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-space-grotesk);
+}
+
+/* iPhone only: Gambarino has a single (light) weight, so on phones every serif
+   title gets a thin outline in its own colour (0.025em) to read a bit heavier.
+   Elements that set their own stroke inline (the landing captions) keep it.
+   Previous version: backups/index.before-serif-stroke.css */
+@layer base {
+  @media (width < 430px) {
+    .font-gambarino {
+      -webkit-text-stroke: 0.025em currentColor;
+    }
+  }
+}
+
+input:autofill,
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:autofill,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active {
+  -webkit-text-fill-color: transparent;
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset;
+  box-shadow: 0 0 0px 1000px transparent inset;
+  transition: background-color 5000s ease-in-out 0s;
+  caret-color: #4b2323;
+}
+
+/* Services' orange contact band: its art (the hands, the CONTACT blob) turns cream
+   #fff6e7 with the orange wash, in the same fade (filter chain: black -> #fff6e7). */
+.band-art {
+  transition: filter var(--header-bg-duration, 1s) cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+:root[data-header-tone="orange"] .band-art {
+  filter: brightness(0) invert(0.92) sepia(0.247);
+}
+
+/* Services' divider lines: brown, cream #fff6e7 while the backdrop is orange (same fade). */
+.band-line {
+  background-color: #4b2323;
+  transition: background-color var(--header-bg-duration, 1s) cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+:root[data-header-tone="orange"] .band-line {
+  background-color: #fff6e7;
+}
+
+/* CONTACT label: cream on the brown blob, orange on the cream blob (orange backdrop), same fade. */
+.band-label {
+  color: #fff6e7;
+  transition: color var(--header-bg-duration, 1s) cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+:root[data-header-tone="orange"] .band-label {
+  color: #f75737;
+}
+
+/* Services' CONTACT button: on hover the filled blob becomes the same blob without its fill
+   (border only; filter #band-ring in Services.jsx): brown border + brown label on the cream
+   page, cream border + cream label over the orange backdrop. */
+.band-cta-blob,
+.band-cta-ring {
+  transition:
+    filter var(--header-bg-duration, 1s) cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 150ms ease-out;
+}
+
+.band-cta-ring {
+  filter: url(#band-ring);
+  opacity: 0;
+}
+
+:root[data-header-tone="orange"] .band-cta-ring {
+  filter: url(#band-ring) brightness(0) invert(0.92) sepia(0.247);
+}
+
+/* 2026-12-03: hover now just dims the filled blob to 85% (like Contact's SEND); the
+   border-only ring and hover label are no longer shown. Ring version:
+   backups/index.before-band-cta-dim-hover.css */
+.band-cta:hover .band-cta-blob {
+  opacity: 0.85;
+}
+
+.band-cta .band-label {
+  transition:
+    color var(--header-bg-duration, 1s) cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 150ms ease-out;
+}
+
+/* The hover label is a second copy of the text that crossfades in quickly (150ms). */
+.band-label-hover {
+  color: #4b2323;
+  opacity: 0;
+  transition:
+    color var(--header-bg-duration, 1s) cubic-bezier(0.25, 0.1, 0.25, 1),
+    opacity 150ms ease-out;
+}
+
+:root[data-header-tone="orange"] .band-label-hover {
+  color: #fff6e7;
+}
+
+
+/* 2026-12-03: Services' contact band is a fixed orange block (no scroll wash):
+   hands + CONTACT blob always cream, label orange. */
+.band-static .band-art {
+  filter: brightness(0) invert(0.92) sepia(0.247);
+}
+
+.band-static .band-label {
+  color: #f75737;
+}

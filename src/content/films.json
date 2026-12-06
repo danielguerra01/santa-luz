@@ -1,0 +1,52 @@
+{
+  "credits": [
+    "SANTA LUZ Originals",
+    "Short Documentary"
+  ],
+  "films": [
+    {
+      "title": "José and his Bees",
+      "description": "In Southern California's wine country, José Amezcua demolishes buildings for a living, but spends his free time rescuing wild bee colonies, tending his hives, and teaching the next generation of beekeepers, finding in the work a sense of purpose his day job could not give him.",
+      "director": "Samuel Guerra",
+      "bg": "#fff6e7",
+      "text": "#4b2323",
+      "imageSide": "right",
+      "video": "/video/jose-bee-protector-teaser.mp4",
+      "vimeo": "https://vimeo.com/1246788334/2da03ee776",
+      "poster": "/video/jose-bee-protector-poster.jpg"
+    },
+    {
+      "title": "The Bluebelles",
+      "description": "Peggy and Barbara, two charming grannies with a folk band, have spent decades keeping Old Time Appalachian Mountain music alive, a genre once carried by mine and factory workers fighting for their rights. Between songs, they reflect on why this musical legacy is worth protecting.",
+      "director": "Samuel Guerra",
+      "bg": "#f75737",
+      "text": "#fff6e7",
+      "imageSide": "left",
+      "video": "/video/bluebells-teaser.mp4",
+      "vimeo": "",
+      "poster": "/video/bluebells-poster.jpg"
+    },
+    {
+      "title": "Comitiva",
+      "description": "In the world's largest tropical wetland, located in Brazil, a vanishing breed of cowboys still drive cattle on horseback, the same way their grandfathers did.",
+      "director": "Matheus Valente",
+      "bg": "#c3e264",
+      "text": "#4b2323",
+      "imageSide": "right",
+      "video": "/video/comitiva-teaser.mp4",
+      "vimeo": "",
+      "poster": "/video/comitiva-poster.jpg"
+    },
+    {
+      "title": "Playful Again",
+      "description": "TJ Henratta walked away from a career in law to build giant puppets. What started as volunteering in her daughter's school theater department grew into a puppet-making business for festivals and parades, and a life built around the passion she set aside decades ago.",
+      "director": "Samuel Guerra",
+      "bg": "#fff6e7",
+      "text": "#4b2323",
+      "imageSide": "left",
+      "video": "/video/playful-again-teaser.mp4",
+      "vimeo": "",
+      "poster": "/video/playful-again-poster.jpg"
+    }
+  ]
+}

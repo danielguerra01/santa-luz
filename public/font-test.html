@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Font test — Santa Luz</title>
+
+<!-- Test page only: not part of the site. Fonts load from Google Fonts / Fontshare. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Archivo:wdth,wght@62..125,100..900&family=Encode+Sans+Expanded:wght@300;400;500;600&family=Lexend:wght@300;400;500&family=Montserrat:wght@300;400;500&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Young+Serif&family=Gloock&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet" />
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@1&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #161616;
+    --ink: #fffef3;
+    --muted: rgba(255, 254, 243, 0.6);
+    --line: rgba(255, 254, 243, 0.18);
+    --accent: #f75737;
+    --size: 18px;
+    --track: 0em;
+    --lh: 1.4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    padding: 0 16px 80px;
+  }
+  .bar {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+    display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center;
+    font: 13px/1.2 system-ui, sans-serif;
+  }
+  .bar h1 { font: 600 14px/1 system-ui, sans-serif; margin: 0 8px 0 0; letter-spacing: 0; }
+  .bar label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .bar output { color: var(--ink); min-width: 4.2em; display: inline-block; }
+  .bar input[type="range"] { width: 110px; accent-color: var(--accent); }
+  .bar select, .bar button {
+    background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+    padding: 5px 8px; font: inherit; cursor: pointer;
+  }
+  h2.section { font: 600 12px/1 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 40px 0 14px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 22px; overflow: hidden; }
+  .meta { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 14px; font: 12px/1.2 system-ui, sans-serif; color: var(--muted); }
+  .meta b { color: var(--ink); font-weight: 600; font-size: 13px; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+  .tag.cur { border-color: var(--accent); color: var(--accent); }
+
+  /* sans samples: everything uppercase, like the site now */
+  .sans .s { text-transform: uppercase; }
+  .sans .nav { display: flex; gap: 18px; font-size: 15px; margin-bottom: 14px; letter-spacing: var(--track); }
+  .sans .para { font-size: var(--size); line-height: var(--lh); letter-spacing: var(--track); margin: 0 0 14px; }
+  .sans .field { display: flex; align-items: center; height: 46px; border: 1px solid var(--line); border-radius: 23px; padding: 0 18px; font-size: 16px; color: var(--muted); letter-spacing: var(--track); margin-bottom: 12px; white-space: nowrap; }
+  .sans .field small { font-size: .88em; margin-left: 6px; }
+  .sans .btn { display: inline-flex; align-items: center; justify-content: center; height: 46px; min-width: 120px; padding: 0 22px; border-radius: 23px; background: #e8603f; color: var(--ink); font-size: 16px; letter-spacing: var(--track); }
+  .sans .err { display: inline-block; background: #9b0000; border-radius: 12px; padding: 4px 10px; font-size: 13.5px; letter-spacing: var(--track); margin-top: 12px; }
+
+  /* serif samples: normal case */
+  .serif .h1 { font-size: 40px; line-height: 1.15; margin: 0 0 10px; font-weight: 400; }
+  .serif .h2 { font-size: 26px; line-height: 1.2; margin: 0 0 12px; font-weight: 400; color: var(--ink); }
+  .serif .para { font-size: var(--size); line-height: var(--lh); margin: 0 0 14px; color: var(--ink); }
+  .serif .sub { font-size: 30px; line-height: 1.3; margin: 0; }
+
+  .fam-space { font-family: "Space Grotesk", sans-serif; }
+  .fam-archivo { font-family: "Archivo", sans-serif; font-stretch: 125%; }
+  .fam-encode { font-family: "Encode Sans Expanded", sans-serif; }
+  .fam-lexend { font-family: "Lexend", sans-serif; }
+  .fam-mont { font-family: "Montserrat", sans-serif; }
+  .fam-gambarino { font-family: "Gambarino", serif; }
+  .fam-fraunces { font-family: "Fraunces", serif; font-variation-settings: "SOFT" 100, "WONK" 1; }
+  .fam-young { font-family: "Young Serif", serif; }
+  .fam-gloock { font-family: "Gloock", serif; }
+  .fam-gambetta { font-family: "Gambetta", serif; }
+  .sans { font-weight: var(--wt, 300); }
+  .fam-space.sans { font-weight: var(--wt-cur, 450); }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>Font test</h1>
+  <label>Sans weight <input id="wt" type="range" min="200" max="600" step="50" value="300" /><output id="wtO">300</output></label>
+  <label>Space Grotesk (current) <input id="wtc" type="range" min="300" max="700" step="50" value="450" /><output id="wtcO">450</output></label>
+  <label>Tracking <input id="tr" type="range" min="-0.1" max="0.12" step="0.01" value="0" /><output id="trO">0em</output></label>
+  <label>Size <input id="sz" type="range" min="12" max="24" step="1" value="18" /><output id="szO">18px</output></label>
+  <label>Line height <input id="lh" type="range" min="1" max="1.6" step="0.05" value="1.4" /><output id="lhO">1.4</output></label>
+  <button id="reset">Reset</button>
+  <span id="status" style="color:var(--muted)"></span>
+</div>
+
+<h2 class="section">Sans-serif — all caps, as on the site now (the weight sliders above apply)</h2>
+<div class="grid" id="sansGrid"></div>
+
+<h2 class="section">Serif — normal case (headings, dish names, quotes)</h2>
+<div class="grid" id="serifGrid"></div>
+
+<script>
+const sans = [
+  { cls: 'fam-space',  name: 'Space Grotesk', note: 'current · Google Fonts', cur: true },
+  { cls: 'fam-archivo', name: 'Archivo (expanded 125%)', note: 'recommended · Google Fonts' },
+  { cls: 'fam-encode', name: 'Encode Sans Expanded', note: 'Google Fonts' },
+  { cls: 'fam-lexend', name: 'Lexend', note: 'Google Fonts' },
+  { cls: 'fam-mont',   name: 'Montserrat', note: 'Google Fonts' },
+];
+const serif = [
+  { cls: 'fam-gambarino', name: 'Gambarino', note: 'current · Fontshare', cur: true },
+  { cls: 'fam-fraunces',  name: 'Fraunces (soft + wonk)', note: 'recommended · Google Fonts' },
+  { cls: 'fam-young',     name: 'Young Serif', note: 'Google Fonts' },
+  { cls: 'fam-gloock',    name: 'Gloock', note: 'Google Fonts' },
+  { cls: 'fam-gambetta',  name: 'Gambetta', note: 'Fontshare' },
+];
+
+const sansCard = (f) => `
+  <div class="card sans ${f.cls}">
+    <div class="meta"><b>${f.name}</b><span class="tag ${f.cur ? 'cur' : ''}">${f.note}</span></div>
+    <div class="s nav"><span>Films</span><span>Services</span><span>About</span><span>Let's talk</span></div>
+    <p class="s para">Santa Luz is a creative studio. We run end-to-end productions: character-driven documentaries shaped from the ground up.</p>
+    <div class="s field">Full Name<small>(required)</small></div>
+    <div class="s field">Email address<small>(required)</small></div>
+    <span class="s btn">Send</span><br />
+    <span class="s err">ⓘ Please enter a valid email.</span>
+  </div>`;
+
+const serifCard = (f) => `
+  <div class="card serif ${f.cls}">
+    <div class="meta"><b>${f.name}</b><span class="tag ${f.cur ? 'cur' : ''}">${f.note}</span></div>
+    <p class="h1">Shaping Stories</p>
+    <p class="h2">José and his Bees</p>
+    <p class="para">Join our monthly newsletter. Have a story you want to tell? We'll be in touch soon.</p>
+    <p class="sub">What We Do — Beef Noodles</p>
+  </div>`;
+
+document.getElementById('sansGrid').innerHTML = sans.map(sansCard).join('');
+document.getElementById('serifGrid').innerHTML = serif.map(serifCard).join('');
+
+const root = document.documentElement.style;
+const $ = (id) => document.getElementById(id);
+const bind = (id, out, fn, fmt) => {
+  const el = $(id);
+  const apply = () => { fn(el.value); $(out).textContent = fmt(el.value); };
+  el.addEventListener('input', apply); apply();
+};
+bind('wt', 'wtO', (v) => root.setProperty('--wt', v), (v) => v);
+bind('wtc', 'wtcO', (v) => root.setProperty('--wt-cur', v), (v) => v);
+bind('tr', 'trO', (v) => root.setProperty('--track', v + 'em'), (v) => v + 'em');
+bind('sz', 'szO', (v) => root.setProperty('--size', v + 'px'), (v) => v + 'px');
+bind('lh', 'lhO', (v) => root.setProperty('--lh', v), (v) => v);
+$('reset').addEventListener('click', () => {
+  [['wt',300],['wtc',450],['tr',0],['sz',18],['lh',1.4]].forEach(([id,v]) => { $(id).value = v; $(id).dispatchEvent(new Event('input')); });
+});
+
+// small status so it's clear when the web fonts are in
+document.fonts.ready.then(() => {
+  const names = ['Space Grotesk','Archivo','Encode Sans Expanded','Lexend','Montserrat','Gambarino','Fraunces','Young Serif','Gloock','Gambetta'];
+  const loaded = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, ''));
+  const ok = names.filter((n) => loaded.includes(n));
+  $('status').textContent = ok.length + '/' + names.length + ' fonts loaded';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+# Pages CMS (https://pagescms.org): edits the JSON files in src/content/.
+# Layout, sizes and animation stay in the code; only texts, links and colors are editable here.
+media:
+  input: public/video
+  output: /video
+
+content:
+  - name: films
+    label: Films
+    type: file
+    path: src/content/films.json
+    fields:
+      - name: credits
+        label: Credit lines (shown under every film, after "Directed by")
+        type: string
+        list: true
+      - name: films
+        label: Films (in page order)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
+          - { name: director, label: Director, type: string }
+          - { name: bg, label: "Background color (hex, e.g. #fff6e7)", type: string }
+          - { name: text, label: "Text color (hex, e.g. #4b2323)", type: string }
+          - name: imageSide
+            label: Video side on desktop
+            type: select
+            options:
+              values: [left, right]
+          - { name: video, label: "Local video file (e.g. /video/name.mp4)", type: string }
+          - { name: vimeo, label: "Vimeo link or id (empty = use the local video)", type: string }
+          - { name: poster, label: Poster image, type: image }
+
+  - name: services
+    label: Services
+    type: file
+    path: src/content/services.json
+    fields:
+      - name: whatWeDo
+        label: What We Do
+        type: object
+        fields:
+          - { name: title, label: Section title, type: string }
+          - name: cards
+            label: Cards (Originals first, then Commissioned)
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Card title, type: string }
+              - { name: description, label: "Description (one line per item, each line breaks as written)", type: string, list: true }
+      - name: howWeWork
+        label: How We Work
+        type: object
+        fields:
+          - { name: title, label: Section title, type: string }
+          - { name: text, label: Paragraph, type: text }
+      - name: contactBand
+        label: Orange contact band
+        type: object
+        fields:
+          - { name: text, label: Text, type: text }
+          - { name: button, label: Button label, type: string }

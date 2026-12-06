@@ -1,0 +1,35 @@
+{
+  "name": "santa-luz",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "HTTPS=1 vite --host",
+    "dev:tunnel": "TUNNEL=1 vite",
+    "dev:tunnel:open": "TUNNEL_NOAUTH=1 TUNNEL=1 vite",
+    "preview:tunnel": "TUNNEL=1 vite build && TUNNEL=1 vite preview --port 5173",
+    "preview:tunnel:open": "TUNNEL_NOAUTH=1 TUNNEL=1 vite build && TUNNEL_NOAUTH=1 TUNNEL=1 vite preview --port 5173",
+    "mock-server": "node server/dev-mock-server.js",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "motion": "^12.42.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^6.0.3",
+    "ffmpeg-static": "^5.3.0",
+    "oxlint": "^1.71.0",
+    "tailwindcss": "^4.3.2",
+    "vite": "^8.1.1"
+  }
+}

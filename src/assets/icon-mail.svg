@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="icon-mail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+  <g fill="none" stroke="#fff6e7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.2,8.6 C5.1,7.6 5.9,6.7 6.9,6.7
+             L23.2,6.6 C24.2,6.6 25,7.5 24.9,8.5
+             L24.8,21.3 C24.8,22.3 24,23.1 23,23.1
+             L6.8,23.2 C5.8,23.2 5,22.4 5,21.4 Z" />
+    <path d="M5.6,8 L14.6,16 C14.8,16.2 15.2,16.2 15.4,16 L24.5,8.1" />
+  </g>
+</svg>

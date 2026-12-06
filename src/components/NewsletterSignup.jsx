@@ -1,0 +1,149 @@
+import { useRef, useState } from 'react'
+import inputDefault from '../assets/newsletter-input.svg'
+import inputHover from '../assets/newsletter-input-hover.svg'
+import inputSelected from '../assets/newsletter-input-selected.svg'
+import arrowDefault from '../assets/newsletter-arrow-default.svg'
+import arrowHover from '../assets/newsletter-arrow-hover.svg'
+import arrowOrange from '../assets/newsletter-arrow-orange.svg'
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/
+
+export default function NewsletterSignup() {
+  const [value, setValue] = useState('')
+  const [hovered, setHovered] = useState(false)
+  const [arrowHovered, setArrowHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  // null | 'blank' | 'format'
+  const [invalid, setInvalid] = useState(null)
+  const [joined, setJoined] = useState(false)
+  // The real input scrolls its own (invisible) text as it overflows; mirror
+  // that offset onto the visible copy so long emails run inside the bar.
+  const inputRef = useRef(null)
+  const [scrollLeft, setScrollLeft] = useState(0)
+  const syncScroll = () => setScrollLeft(inputRef.current ? inputRef.current.scrollLeft : 0)
+
+  const inputBg = joined
+    ? inputDefault
+    : invalid === 'blank'
+      ? inputHover
+      : invalid === 'format'
+        ? inputSelected
+        : focused
+          ? inputHover // clicked: the outline stays brown (only the arrow turns orange, below)
+          : hovered
+            ? inputHover
+            : inputDefault
+
+  // On hover, and while the field is focused (clicked), the inside of the bar fills
+  // with the project's previous cream, #fffef3, a touch lighter than the page's #fff6e7.
+  const fillOn = (hovered || focused) && !joined
+
+  const errorMessage =
+    invalid === 'blank'
+      ? 'This field is required.'
+      : invalid === 'format'
+        ? 'Please enter a valid email.'
+        : null
+
+  function handleChange(e) {
+    setValue(e.target.value)
+    requestAnimationFrame(syncScroll)
+    if (invalid) setInvalid(null)
+    if (joined) setJoined(false)
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    const trimmed = value.trim()
+    if (!trimmed) {
+      setInvalid('blank')
+      return
+    }
+    if (!EMAIL_PATTERN.test(trimmed)) {
+      setInvalid('format')
+      return
+    }
+    setInvalid(null)
+    setJoined(true)
+    setValue('')
+    setScrollLeft(0)
+    // No backend wired up yet — say the word if you want submissions
+    // actually stored/sent somewhere (Mailchimp, your own database, etc).
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      noValidate
+      className="relative -translate-y-[20%] h-[63px] w-full max-w-[510px] shrink-0 [container-type:inline-size] max-[465px]:h-auto max-[465px]:aspect-[402/63]"
+    >
+      {errorMessage && (
+        <p className="absolute inset-x-0 bottom-full mb-[10px] max-[430px]:top-full max-[430px]:bottom-auto max-[430px]:mt-[8px] max-[430px]:mb-0 flex items-center rounded-[15px] bg-[#9b0000] px-5 py-[10px] max-[430px]:py-[4px] font-space-grotesk text-[15px] tracking-[3.75px] whitespace-nowrap text-[#fff6e7]">
+          ⓘ {errorMessage}
+        </p>
+      )}
+      {joined && (
+        <p className="absolute inset-x-0 bottom-full mb-[10px] max-[430px]:top-full max-[430px]:bottom-auto max-[430px]:mt-[10px] max-[430px]:mb-0 px-5 font-space-grotesk text-[15px] tracking-[3.75px] whitespace-nowrap text-[#fff6e7]">
+          Thank you for joining!
+        </p>
+      )}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-[1.5px] rounded-full bg-[#fffef3] transition-opacity duration-200 ease-in-out ${fillOn ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <img src={inputBg} alt="" className="absolute inset-0 size-full" />
+      <label htmlFor="newsletter-email" className="sr-only">
+        Email address
+      </label>
+      {!value && (
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex items-center px-[21.5px] pr-14 max-[465px]:px-[4.53cqw] max-[465px]:pr-[14cqw] lg:px-6 font-space-grotesk text-[17px] max-[465px]:text-[min(17px,4.645cqw)] font-medium whitespace-nowrap text-[#4b2323]"
+        >
+          <span className="lg:hidden">Email Address</span>
+          <span className="hidden lg:inline">Type your email to join our monthly newsletter!</span>
+        </p>
+      )}
+      {/* Real input drives focus, typing, autofill and form submission, but its own
+          text is painted invisible — browsers render autofilled text with their own
+          UI styling that CSS can't override, so we mirror the value into the div
+          below instead, which we fully control. See Contact.jsx's FormField. */}
+      <input
+        id="newsletter-email"
+        ref={inputRef}
+        onScroll={syncScroll}
+        onKeyUp={syncScroll}
+        onSelect={syncScroll}
+        type="email"
+        value={value}
+        onChange={handleChange}
+        onInput={handleChange}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        className="absolute inset-0 size-full bg-transparent px-[21.5px] pr-14 max-[465px]:px-[4.53cqw] max-[465px]:pr-[14cqw] lg:px-6 font-space-grotesk text-[17px] max-[465px]:text-[min(17px,4.645cqw)] font-medium text-transparent caret-[#4b2323] outline-none"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center overflow-hidden px-[21.5px] pr-14 max-[465px]:px-[4.53cqw] max-[465px]:pr-[14cqw] lg:px-6 font-space-grotesk text-[17px] max-[465px]:text-[min(17px,4.645cqw)] font-medium whitespace-nowrap text-[#4b2323]"
+      >
+        <span className="block w-full overflow-hidden">
+          <span className="block w-max" style={{ transform: `translateX(${-scrollLeft}px)` }}>
+            {value}
+          </span>
+        </span>
+      </div>
+      <button
+        type="submit"
+        aria-label="Subscribe"
+        onMouseEnter={() => setArrowHovered(true)}
+        onMouseLeave={() => setArrowHovered(false)}
+        onMouseDown={(e) => e.preventDefault()}
+        className="absolute top-1/2 right-[19.5px] h-[15.7px] max-[465px]:right-[4.85cqw] max-[465px]:h-[4.3cqw] max-[465px]:w-[5.55cqw] lg:right-[22px] w-[25px] -translate-y-1/2 cursor-pointer"
+      >
+        <img src={arrowHovered ? (focused ? arrowOrange : arrowHover) : arrowDefault} alt="" className="size-full" />
+      </button>
+    </form>
+  )
+}

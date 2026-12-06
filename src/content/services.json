@@ -1,0 +1,31 @@
+{
+  "whatWeDo": {
+    "title": "What We Do",
+    "cards": [
+      {
+        "title": "Originals",
+        "description": [
+          "Character-driven documentaries",
+          "that bring overlooked",
+          "stories to light."
+        ]
+      },
+      {
+        "title": "Commissioned",
+        "description": [
+          "Partnerships that shape a brand's",
+          "purpose with the same craft and",
+          "care as our documentary work."
+        ]
+      }
+    ]
+  },
+  "howWeWork": {
+    "title": "How We Work",
+    "text": "Our full range of production services includes creative development, production, animation, and both digital and film photography."
+  },
+  "contactBand": {
+    "text": "If you’re a brand, an agency, or simply have a story worth telling, we’d love to make it a reality.",
+    "button": "CONTACT"
+  }
+}
