@@ -5,6 +5,7 @@
 import { createServer } from 'node:http'
 
 const submissions = []
+const subscribers = new Set()
 const recentIps = new Map()
 const PORT = 8788
 
@@ -16,6 +17,32 @@ const server = createServer(async (req, res) => {
   if (req.method === 'OPTIONS') {
     res.writeHead(204)
     return res.end()
+  }
+
+  if (req.url === '/api/newsletter.php' && req.method === 'POST') {
+    // Stand-in for newsletter.php: same JSON contract, subscribers kept in memory.
+    let nbody = ''
+    for await (const chunk of req) nbody += chunk
+    let nin
+    try {
+      nin = JSON.parse(nbody)
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'application/json' })
+      return res.end(JSON.stringify({ error: 'Invalid request body' }))
+    }
+    if (nin.website) {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      return res.end(JSON.stringify({ success: true }))
+    }
+    const nemail = String(nin.email || '').trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nemail) || nemail.length > 255) {
+      res.writeHead(422, { 'Content-Type': 'application/json' })
+      return res.end(JSON.stringify({ error: 'Please enter a valid email.' }))
+    }
+    subscribers.add(nemail)
+    console.log(`[dev-mock-server] newsletter signup #${subscribers.size}: ${nemail}`)
+    res.writeHead(200, { 'Content-Type': 'application/json' })
+    return res.end(JSON.stringify({ success: true }))
   }
 
   if (req.url !== '/api/contact.php' || req.method !== 'POST') {

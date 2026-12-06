@@ -124,3 +124,4 @@ content:
             fields:
               - { name: required, label: Required field, type: string }
               - { name: invalidEmail, label: Invalid email, type: string }
+              - { name: generic, label: Generic error (the server could not save it), type: string }

@@ -10,7 +10,7 @@ Cómo funciona, en una línea: **alguien edita un texto en Pages CMS → se guar
 - **Ojo con el email de Contact:** cambiarlo en el CMS cambia solo el que se *muestra* y el link `mailto:`. El correo que **recibe** los avisos del formulario está en `config.php` del servidor (`notify_email`) y se cambia ahí.
 
 - **Fotos:** viven en `public/images/` (About y Contact) y los pósters en `public/video/`. En el CMS se sube una foto nueva y se elige. Conviene que pesen menos de 1 MB (JPG, unos 2000 px de ancho). El navegador guarda las fotos hasta 1 día, así que un cambio puede tardar en verse.
-- **Newsletter del Footer:** hoy el formulario no guarda los correos en ningún lado (solo muestra "Thank you for joining!"). Falta conectarlo a una base de datos o a un servicio de correo.
+- **Newsletter del Footer:** guarda cada correo en la tabla `newsletter_subscribers` de la base de datos (un correo repetido no se duplica). Esa tabla se crea corriendo de nuevo `server/schema.sql` en phpMyAdmin (es seguro repetirlo). Para ver la lista: phpMyAdmin → la tabla → *Exportar* (CSV).
 
 ## Configuración inicial (una sola vez)
 1. **GitHub:** crea una cuenta y un repositorio **privado** vacío (por ejemplo `santa-luz`). No marques "Add README".

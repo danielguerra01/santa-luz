@@ -18,6 +18,9 @@ export default function NewsletterSignup() {
   // null | 'blank' | 'format'
   const [invalid, setInvalid] = useState(null)
   const [joined, setJoined] = useState(false)
+  const [sending, setSending] = useState(false)
+  // A message from the server (or the generic one) when the signup could not be saved.
+  const [serverError, setServerError] = useState('')
   // The real input scrolls its own (invisible) text as it overflows; mirror
   // that offset onto the visible copy so long emails run inside the bar.
   const inputRef = useRef(null)
@@ -45,17 +48,19 @@ export default function NewsletterSignup() {
       ? footerContent.newsletter.errors.required
       : invalid === 'format'
         ? footerContent.newsletter.errors.invalidEmail
-        : null
+        : serverError || null
 
   function handleChange(e) {
     setValue(e.target.value)
     requestAnimationFrame(syncScroll)
     if (invalid) setInvalid(null)
+    if (serverError) setServerError('')
     if (joined) setJoined(false)
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
+    if (sending) return
     const trimmed = value.trim()
     if (!trimmed) {
       setInvalid('blank')
@@ -66,11 +71,27 @@ export default function NewsletterSignup() {
       return
     }
     setInvalid(null)
-    setJoined(true)
-    setValue('')
-    setScrollLeft(0)
-    // No backend wired up yet — say the word if you want submissions
-    // actually stored/sent somewhere (Mailchimp, your own database, etc).
+    setServerError('')
+    setSending(true)
+    try {
+      // The hidden "website" field is a honeypot: real visitors never fill it in.
+      const res = await fetch('/api/newsletter.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trimmed, website: e.currentTarget.elements.website?.value || '' }),
+      })
+      const result = await res.json().catch(() => ({}))
+      if (!res.ok || !result.success) {
+        throw new Error(result.error || footerContent.newsletter.errors.generic)
+      }
+      setJoined(true)
+      setValue('')
+      setScrollLeft(0)
+    } catch (err) {
+      setServerError(err instanceof Error && err.message ? err.message : footerContent.newsletter.errors.generic)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -96,6 +117,15 @@ export default function NewsletterSignup() {
         className={`pointer-events-none absolute inset-[1.5px] rounded-full bg-[#fffef3] transition-opacity duration-200 ease-in-out ${fillOn ? 'opacity-100' : 'opacity-0'}`}
       />
       <img src={inputBg} alt="" className="absolute inset-0 size-full" />
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute h-0 w-0 opacity-0"
+        style={{ left: -9999 }}
+      />
       <label htmlFor="newsletter-email" className="sr-only">
         Email address
       </label>

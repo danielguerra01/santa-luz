@@ -21,7 +21,8 @@
     "success": "Thank you for joining!",
     "errors": {
       "required": "This field is required.",
-      "invalidEmail": "Please enter a valid email."
+      "invalidEmail": "Please enter a valid email.",
+      "generic": "Something went wrong. Please try again."
     }
   }
 }
