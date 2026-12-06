@@ -62,3 +62,36 @@ content:
         fields:
           - { name: text, label: Text, type: text }
           - { name: button, label: Button label, type: string }
+
+  - name: about
+    label: About
+    type: file
+    path: src/content/about.json
+    fields:
+      - { name: paragraphs, label: "Paragraphs (in order)", type: text, list: true }
+
+  - name: contact
+    label: Contact
+    type: file
+    path: src/content/contact.json
+    fields:
+      - { name: headline, label: "Title (2 lines)", type: string, list: true }
+      - { name: email, label: Email address (shown and used for the mailto link), type: string }
+      - name: fields
+        label: Form labels
+        type: object
+        fields:
+          - { name: name, label: Name field, type: string }
+          - { name: email, label: Email field, type: string }
+          - { name: organization, label: Organization field, type: string }
+          - { name: message, label: Message field, type: string }
+          - { name: requiredLabel, label: Text next to required fields, type: string }
+      - { name: sendButton, label: Send button, type: string }
+      - { name: success, label: "Message after sending (2 lines)", type: string, list: true }
+      - name: errors
+        label: Error messages
+        type: object
+        fields:
+          - { name: required, label: Required field, type: string }
+          - { name: invalidEmail, label: Invalid email, type: string }
+          - { name: generic, label: Generic error, type: string }

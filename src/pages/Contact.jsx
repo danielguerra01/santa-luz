@@ -9,6 +9,7 @@ import emailSelected from '../assets/Contact/Desktop/States/email-selected-v2.sv
 import messageDefault from '../assets/Contact/Desktop/States/message-default-v2.svg'
 import messageHover from '../assets/Contact/Desktop/States/message-hover-v2.svg'
 import messageSelected from '../assets/Contact/Desktop/States/message-selected-v2.svg'
+import contactContent from '../content/contact.json'
 
 const AUTOCOMPLETE = { name: 'name', email: 'email', organization: 'organization', message: 'off' }
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/
@@ -57,7 +58,7 @@ function FormField({ fieldKey, type = 'text', width, tabletWidth = width, height
   const fillOn = hovered || focused
 
   const errorMessage =
-    invalid === 'blank' ? 'This field is required.' : invalid === 'format' ? 'Please enter a valid email.' : null
+    invalid === 'blank' ? contactContent.errors.required : invalid === 'format' ? contactContent.errors.invalidEmail : null
 
   // Name/Email are single-line pills — their placeholder/typed text is
   // vertically centered (matches Figma's symmetric top/bottom inset on
@@ -184,14 +185,14 @@ export default function Contact() {
       })
       const result = await res.json().catch(() => ({}))
       if (!res.ok || !result.success) {
-        throw new Error(result.error || 'Something went wrong. Please try again.')
+        throw new Error(result.error || contactContent.errors.generic)
       }
       setStatus('success')
       setFormKey((k) => k + 1) // remount fields so their internal state clears
     } catch (err) {
       setStatus('error')
       setErrorMessage(
-        err instanceof Error && err.message ? err.message : 'Something went wrong. Please try again.'
+        err instanceof Error && err.message ? err.message : contactContent.errors.generic
       )
     }
   }
@@ -209,22 +210,22 @@ export default function Contact() {
               // in the exact spot and style the original heading occupied —
               // not a small note appended below the button.
               <h1 className="font-gambarino text-[30px] leading-[1.4] lg:leading-[1.15] text-[#4b2323] max-[428px]:mt-[calc(180.22px_-_0.3457em)] max-[428px]:mb-[calc(20.8px_-_0.3143em)] max-[430px]:text-[min(30px,calc((100vw_-_48px)_/_13.1))] min-[430px]:max-[470px]:text-[min(30px,calc((100vw_-_64px)_/_13.1))] max-[470px]:tracking-[-0.0075em] max-[470px]:whitespace-nowrap lg:text-[38px]">
-                Thanks for sharing a bit of your story.
+                {contactContent.success[0]}
                 <br />
-                We&rsquo;ll be in touch soon.
+                {contactContent.success[1]}
               </h1>
             ) : (
               <>
                 <h1 className="font-gambarino text-[30px] leading-[1.4] lg:leading-[1.15] text-[#4b2323] max-[428px]:mt-[calc(180.22px_-_0.3457em)] max-[428px]:mb-[calc(20.8px_-_0.3143em)] max-[430px]:text-[min(30px,calc((100vw_-_48px)_/_13.1))] min-[430px]:max-[470px]:text-[min(30px,calc((100vw_-_64px)_/_13.1))] max-[470px]:tracking-[-0.0075em] max-[470px]:whitespace-nowrap lg:text-[38px]">
-                  Have a story you want to tell?
+                  {contactContent.headline[0]}
                   <br />
-                  We&rsquo;d love to hear about it!
+                  {contactContent.headline[1]}
                 </h1>
                 <a
-                  href="mailto:hello@santaluzfilms.com"
+                  href={`mailto:${contactContent.email}`}
                   className="mt-[11.4px] max-[428px]:mt-0 lg:mt-[7.8px] font-space-grotesk text-[18px] lg:text-xl leading-[1.6] font-[450] text-[#4b2323] transition-colors hover:text-[#4b2323]/60"
                 >
-                  hello@santaluzfilms.com
+                  {contactContent.email}
                 </a>
 
                 <form
@@ -253,8 +254,8 @@ export default function Contact() {
                     onTyped={() => nameInvalid && setNameInvalid(null)}
                     placeholder={
                       <>
-                        <span className="mr-1 text-[18px] max-lg:text-[length:var(--fs)]">Full Name</span>
-                        <span className="text-[16px] max-lg:text-[length:var(--fs2)]">(required)</span>
+                        <span className="mr-1 text-[18px] max-lg:text-[length:var(--fs)]">{contactContent.fields.name}</span>
+                        <span className="text-[16px] max-lg:text-[length:var(--fs2)]">{contactContent.fields.requiredLabel}</span>
                       </>
                     }
                   />
@@ -268,8 +269,8 @@ export default function Contact() {
                     onTyped={() => emailInvalid && setEmailInvalid(null)}
                     placeholder={
                       <>
-                        <span className="mr-1 text-[18px] max-lg:text-[length:var(--fs)]">Email address</span>
-                        <span className="text-[16px] max-lg:text-[length:var(--fs2)]">(required)</span>
+                        <span className="mr-1 text-[18px] max-lg:text-[length:var(--fs)]">{contactContent.fields.email}</span>
+                        <span className="text-[16px] max-lg:text-[length:var(--fs2)]">{contactContent.fields.requiredLabel}</span>
                       </>
                     }
                     className="mt-[32px] max-[430px]:mt-[29.6px] lg:mt-[40px]"
@@ -280,7 +281,7 @@ export default function Contact() {
                     tabletWidth={450}
                     height={63}
                     placeholder={
-                      <span className="text-[18px] max-lg:text-[length:var(--fs)]">Organization / Company</span>
+                      <span className="text-[18px] max-lg:text-[length:var(--fs)]">{contactContent.fields.organization}</span>
                     }
                     className="mt-[32px] max-[430px]:mt-[29.6px] lg:mt-[40px]"
                   />
@@ -289,7 +290,7 @@ export default function Contact() {
                     width={550}
                     tabletWidth={450}
                     height={113}
-                    placeholder="Message"
+                    placeholder={contactContent.fields.message}
                     textarea
                     className="mt-[32px] max-[430px]:mt-[29.6px] lg:mt-[40px]"
                   />
@@ -313,7 +314,7 @@ export default function Contact() {
                       <span
                         className={`relative font-space-grotesk text-lg lg:text-[14.4px] max-[430px]:text-[14.4px] font-medium text-[#fff6e7]`}
                       >
-                        {status === 'submitting' ? '...' : 'SEND'}
+                        {status === 'submitting' ? '...' : contactContent.sendButton}
                       </span>
                     </button>
                     {status === 'error' && (

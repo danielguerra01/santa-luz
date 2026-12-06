@@ -2,12 +2,10 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import iconBaile from '../assets/icon-santa-luz-40.svg'
 import btsImage2 from '../assets/About/bee-project-bts-2.jpg'
+import aboutContent from '../content/about.json'
 
-const PARAGRAPHS = [
-  "SANTA LUZ is a creative studio shaping stories from the ground up. We primarily create documentaries and commissioned films for brands and institutions, seeking to bring their story to light.",
-  'We run end-to-end productions, from concept to delivery, either independently or working closely with in-house branding teams.',
-  "Our team includes a director, a cinematographer, and an editor who make up an experienced team that is small by design. Based in Washington, DC and Los Angeles, we enjoy working with brands everywhere while still being a part of our local community. We shape every project from start to finish, because at SANTA LUZ, we're devoted to the story.",
-]
+// The paragraphs live in src/content/about.json (edited from the CMS). Previous version: backups/About.before-json.jsx
+const PARAGRAPHS = aboutContent.paragraphs
 
 export default function About() {
   return (

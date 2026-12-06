@@ -1,0 +1,24 @@
+{
+  "headline": [
+    "Have a story you want to tell?",
+    "We’d love to hear about it!"
+  ],
+  "email": "hello@santaluzfilms.com",
+  "fields": {
+    "name": "Full Name",
+    "email": "Email address",
+    "organization": "Organization / Company",
+    "message": "Message",
+    "requiredLabel": "(required)"
+  },
+  "sendButton": "SEND",
+  "success": [
+    "Thanks for sharing a bit of your story.",
+    "We’ll be in touch soon."
+  ],
+  "errors": {
+    "required": "This field is required.",
+    "invalidEmail": "Please enter a valid email.",
+    "generic": "Something went wrong. Please try again."
+  }
+}
