@@ -1,6 +1,11 @@
 # Santa Luz — routing for the React app (so /films, /services, /about, /contact work on reload)
 RewriteEngine On
 RewriteBase /
+
+# Send www to the bare domain (the contact and newsletter API only accept that origin).
+RewriteCond %{HTTP_HOST} ^www\.santaluzfilms\.com$ [NC]
+RewriteRule ^(.*)$ https://santaluzfilms.com/$1 [R=301,L]
+
 RewriteRule ^index\.html$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
