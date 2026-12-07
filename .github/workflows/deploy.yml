@@ -39,6 +39,10 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
+          # Hostinger's FTP certificate is issued for its own host name, not yours, and its
+          # data connection resets under strict checks (ECONNRESET on the first upload).
+          security: loose
+          timeout: 120000
           local-dir: ./dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           # Never touch these on the server: videos (uploaded by hand, too big for GitHub)
