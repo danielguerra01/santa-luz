@@ -32,23 +32,29 @@ jobs:
           mkdir -p dist/api
           rsync -a --exclude 'config.php' --exclude 'dev-mock-server.js' --exclude 'schema.sql' server/ dist/api/
 
-      - name: Upload to Hostinger (FTP)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          # Hostinger's FTP certificate is issued for its own host name, not yours, and its
-          # data connection resets under strict checks (ECONNRESET on the first upload).
-          security: loose
-          timeout: 120000
-          local-dir: ./dist/
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          # Never touch these on the server: videos (uploaded by hand, too big for GitHub)
-          # and the API's real credentials.
-          exclude: |
-            **/.git*
-            **/.git*/**
-            video/**
-            api/config.php
+      # Upload over SSH (rsync) instead of FTP: Hostinger's FTP server reset the data
+      # connection from GitHub's servers (ECONNRESET), and SSH is encrypted end to end.
+      # The server's host key is pinned in the SSH_KNOWN_HOSTS secret (not trusted blindly).
+      # Nothing is deleted on the server: the videos in video/ and api/config.php stay as they are.
+      - name: Upload to Hostinger (rsync over SSH)
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          SSH_REMOTE_DIR: ${{ secrets.SSH_REMOTE_DIR }}
+        run: |
+          set -euo pipefail
+          for v in SSH_HOST SSH_PORT SSH_USER SSH_PRIVATE_KEY SSH_KNOWN_HOSTS SSH_REMOTE_DIR; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret $v"; exit 1; fi
+          done
+          case "$SSH_REMOTE_DIR" in */) ;; *) echo "::error::SSH_REMOTE_DIR must end with /"; exit 1 ;; esac
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rltz --human-readable --stats \
+            --exclude 'video/' --exclude 'api/config.php' \
+            -e "ssh -p $SSH_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            ./dist/ "$SSH_USER@$SSH_HOST:$SSH_REMOTE_DIR"
