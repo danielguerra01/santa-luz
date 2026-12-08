@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import inputDefault from '../assets/newsletter-input.svg'
+// 2026-12-07: at rest the outline is thinner (thick stretches halved); hovering brings back inputDefault.
+import inputThin from '../assets/newsletter-input-thin.svg'
 import inputHover from '../assets/newsletter-input-hover.svg'
 import inputSelected from '../assets/newsletter-input-selected.svg'
 import arrowDefault from '../assets/newsletter-arrow-default.svg'
@@ -12,9 +14,9 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/
 
 export default function NewsletterSignup() {
   const [value, setValue] = useState('')
-  const [hovered, setHovered] = useState(false)
   const [arrowHovered, setArrowHovered] = useState(false)
   const [focused, setFocused] = useState(false)
+  const [hovered, setHovered] = useState(false)
   // null | 'blank' | 'format'
   const [invalid, setInvalid] = useState(null)
   const [joined, setJoined] = useState(false)
@@ -36,12 +38,9 @@ export default function NewsletterSignup() {
         : focused
           ? inputHover // clicked: the outline stays brown (only the arrow turns orange, below)
           : hovered
-            ? inputHover
-            : inputDefault
+            ? inputDefault
+            : inputThin
 
-  // On hover, and while the field is focused (clicked), the inside of the bar fills
-  // with the project's previous cream, #fffef3, a touch lighter than the page's #fff6e7.
-  const fillOn = (hovered || focused) && !joined
 
   const errorMessage =
     invalid === 'blank'
@@ -97,9 +96,9 @@ export default function NewsletterSignup() {
   return (
     <form
       onSubmit={handleSubmit}
+      noValidate
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      noValidate
       className="relative -translate-y-[20%] h-[63px] w-full max-w-[510px] shrink-0 [container-type:inline-size] max-[465px]:h-auto max-[465px]:aspect-[402/63]"
     >
       {errorMessage && (
@@ -108,14 +107,10 @@ export default function NewsletterSignup() {
         </p>
       )}
       {joined && (
-        <p className="absolute inset-x-0 bottom-full mb-[10px] max-[430px]:top-full max-[430px]:bottom-auto max-[430px]:mt-[10px] max-[430px]:mb-0 px-5 font-space-grotesk text-[15px] tracking-[3.75px] whitespace-nowrap text-[#fff6e7]">
+        <p role="status" className="absolute inset-x-0 bottom-full mb-[10px] max-[430px]:top-full max-[430px]:bottom-auto max-[430px]:mt-[8px] max-[430px]:mb-0 flex items-center rounded-[15px] bg-[#4b2323] px-5 py-[10px] max-[430px]:py-[4px] font-space-grotesk text-[15px] tracking-[3.75px] whitespace-nowrap text-[#fff6e7]">
           {footerContent.newsletter.success}
         </p>
       )}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-[1.5px] rounded-full bg-[#fffef3] transition-opacity duration-200 ease-in-out ${fillOn ? 'opacity-100' : 'opacity-0'}`}
-      />
       <img src={inputBg} alt="" className="absolute inset-0 size-full" />
       <input
         type="text"

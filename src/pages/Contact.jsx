@@ -6,6 +6,9 @@ import emailDefault from '../assets/Contact/Desktop/States/email-default-v2.svg'
 import emailHover from '../assets/Contact/Desktop/States/email-hover-v2.svg'
 import emailSelected from '../assets/Contact/Desktop/States/email-selected-v2.svg'
 import messageDefault from '../assets/Contact/Desktop/States/message-default-v2.svg'
+// 2026-12-07: at rest the outlines are thinner (thick stretches halved); hovering brings back the *Default art.
+import emailThin from '../assets/Contact/Desktop/States/email-default-thin.svg'
+import messageThin from '../assets/Contact/Desktop/States/message-default-thin.svg'
 import messageHover from '../assets/Contact/Desktop/States/message-hover-v2.svg'
 import messageSelected from '../assets/Contact/Desktop/States/message-selected-v2.svg'
 import contactContent from '../content/contact.json'
@@ -17,13 +20,13 @@ const FIELD_ASSETS = {
   // Name is now as long as Email (550x63), so it borrows Email's pill art, like
   // Organization does. The old 345x63 name-*-v2.svg art is no longer imported;
   // backups/Contact.before-name-width.jsx has the previous version.
-  name: { default: emailDefault, hover: emailHover, selected: emailSelected },
-  email: { default: emailDefault, hover: emailHover, selected: emailSelected },
+  name: { thin: emailThin, default: emailDefault, hover: emailHover, selected: emailSelected },
+  email: { thin: emailThin, default: emailDefault, hover: emailHover, selected: emailSelected },
   // Figma's "Organization / Company" field (node 1283:11824) reuses the
   // exact same pill border art as Email — same 550×63 shape, no dedicated
   // asset of its own.
-  organization: { default: emailDefault, hover: emailHover, selected: emailSelected },
-  message: { default: messageDefault, hover: messageHover, selected: messageSelected },
+  organization: { thin: emailThin, default: emailDefault, hover: emailHover, selected: emailSelected },
+  message: { thin: messageThin, default: messageDefault, hover: messageHover, selected: messageSelected },
 }
 
 // Figma's full "Field V2" component set (node 1026:1251): Default/Hover/Selected
@@ -39,22 +42,22 @@ const FIELD_ASSETS = {
 function FormField({ fieldKey, type = 'text', width, tabletWidth = width, height, placeholder, textarea, className = '', invalid, onTyped }) {
   const Tag = textarea ? 'textarea' : 'input'
   const [value, setValue] = useState('')
-  const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
+  const [hovered, setHovered] = useState(false)
 
   const assets = FIELD_ASSETS[fieldKey]
-  // Same effects as the footer newsletter bar: solid brown outline at rest, the
-  // inside fills with the previous cream (#fffef3) on hover and while selected, and
-  // the outline stays brown when clicked (the orange "selected" art is now only for
-  // a malformed email).
+  // Same effects as the footer newsletter bar: brown outline, thinner at rest and
+  // full weight on hover or when clicked, never filled (the orange "selected" art
+  // is only for a malformed email).
   const usingSelectedArt = invalid === 'format' || focused
   const fieldSvg =
     invalid === 'format'
       ? assets.selected
-      : focused || hovered
+      : focused
         ? assets.hover
-        : assets.default
-  const fillOn = hovered || focused
+        : hovered
+          ? assets.default
+          : assets.thin
 
   const errorMessage =
     invalid === 'blank' ? contactContent.errors.required : invalid === 'format' ? contactContent.errors.invalidEmail : null
@@ -94,10 +97,6 @@ function FormField({ fieldKey, type = 'text', width, tabletWidth = width, height
           ⓘ {errorMessage}
         </p>
       )}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-[1.5px] bg-[#fffef3] transition-opacity duration-200 ease-in-out ${textarea ? 'rounded-[31px]' : 'rounded-full'} ${fillOn ? 'opacity-100' : 'opacity-0'}`}
-      />
       <img src={fieldSvg} alt="" className="absolute inset-0 size-full" />
       {usingSelectedArt && !value && (
         <div className={`animate-caret-blink absolute top-[17px] h-[30px] w-px bg-[#4b2323] left-[24.5px] lg:left-[30px] ${textarea ? '' : 'max-[430px]:top-[14.8px] max-[430px]:h-[20px]'}`} />

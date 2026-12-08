@@ -31,7 +31,7 @@ export default function About() {
             ))}
           </div>
           <div className="max-lg:hidden flex flex-1 items-center justify-center self-stretch lg:-ml-[clamp(63px,max(calc(117.55px_-_4.545vw),calc(22.69vw_-_209.3px)),90px)]">
-            <img src={iconBaile} alt="" className="size-[120px] shrink-0 lg:size-[156.8px] lg:-translate-y-[31.36px]" />
+            <img src={iconBaile} alt="" className="size-[120px] shrink-0 lg:size-[164.64px] lg:-translate-y-[31.36px]" />
           </div>
         </div>
       </section>
@@ -46,7 +46,7 @@ export default function About() {
         </div>
       </section>
 
-      <div className="h-[61.9px] max-[430px]:h-[41.75px] lg:h-[200px]" />
+      <div className="h-[61.9px] max-[430px]:h-[41.75px] lg:h-[171px]" />
 
       <Footer />
     </div>

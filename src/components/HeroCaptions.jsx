@@ -74,16 +74,16 @@ export default function HeroCaptions({ video, portrait = true }) {
     ? 'max(100vw / 1080, var(--hh) / 1920)'
     : 'max(100vw / 1920, var(--hh) / 1080)'
   const titleSize = portrait ? 45.79 : 33.39
-  const placeSize = portrait ? 30.2 : 25.03
-  const wrapperStyle = portrait ? undefined : { bottom: `calc(45.15 * ${u})` }
+  const placeSize = portrait ? 30.2 : 23.78 // 2026-12-07: desktop (horizontal) -5% and one weight lighter
+  const wrapperStyle = portrait ? undefined : { bottom: `calc(32.91 * ${u})` }
 
   return (
     <div
       aria-live="off"
       className={`pointer-events-none absolute z-[5] ${
         portrait
-          ? 'left-[20px] bottom-[20px] min-[431px]:left-[1.958vw]'
-          : 'left-[calc(2.35vw_-_0.7px)] lg:left-[15.3px]' // same left margin as the logo (16px from lg up)
+          ? 'left-[21px] bottom-[18px] min-[431px]:left-[2.056vw]'
+          : 'left-[calc(2.4675vw_-_0.735px)] lg:left-[16.07px]' // 2026-12-07: left margin +5%, bottom margin -10%
       }`}
       style={wrapperStyle}
     >
@@ -107,8 +107,8 @@ export default function HeroCaptions({ video, portrait = true }) {
             {c.title}
           </p>
           <p
-            className="font-space-grotesk font-[500] leading-[1.15]"
-            style={{ fontSize: `calc(${placeSize} * ${u})`, marginTop: portrait ? '0.11em' : '-0.152em' }}
+            className={`font-space-grotesk leading-[1.15] ${portrait ? 'font-[500]' : 'font-[400]'}`}
+            style={{ fontSize: `calc(${placeSize} * ${u})`, marginTop: portrait ? '0.11em' : 'calc(-0.152em + 1px)' }}
           >
             {c.place}
           </p>

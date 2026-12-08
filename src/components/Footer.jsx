@@ -31,9 +31,9 @@ export default function Footer() {
       {/* Each piece is positioned independently (not flex-distributed) so the
           newsletter form lands on the true horizontal center regardless of
           how wide the copyright/social blocks are. */}
-      <div className="relative order-1 flex w-full items-start justify-between max-[675px]:contents min-[1201px]:mt-[86px] min-[1201px]:h-[70px] lg:max-[1201px]:mt-[83.2px] lg:max-[1201px]:h-[73px]">
+      <div className="relative order-1 flex w-full items-start justify-between max-[675px]:contents min-[1201px]:mt-[69.7px] min-[1201px]:h-[70px] lg:max-[1201px]:mt-[67.4px] lg:max-[1201px]:h-[73px]">
         <div className="mt-[9.4px] flex w-[147px] shrink-0 flex-col-reverse gap-[19.2px] max-[675px]:contents lg:contents">
-        <div className="font-space-grotesk text-base leading-[1.4] whitespace-nowrap max-[675px]:order-6 max-[675px]:mt-[53.5px] max-[465px]:mt-0 max-[675px]:self-center max-[675px]:text-center max-[675px]:text-[15px] max-[430px]:text-[11.97px] text-[#4b2323] min-[1201px]:absolute min-[1201px]:bottom-0 min-[1201px]:left-0 lg:max-[1201px]:absolute lg:max-[1201px]:top-[9.7px] lg:max-[1201px]:left-0 lg:max-[1201px]:w-[142px] lg:max-[1201px]:text-[15px]">
+        <div className="font-space-grotesk text-base leading-[1.4] whitespace-nowrap max-[675px]:order-6 max-[675px]:mt-[53.5px] max-[465px]:mt-0 max-[675px]:self-center max-[675px]:text-center max-[675px]:text-[15px] max-[430px]:text-[11.97px] text-[#4b2323] min-[1201px]:absolute min-[1201px]:bottom-0 min-[1201px]:left-0 lg:max-[1201px]:absolute lg:max-[1201px]:top-[9.7px] lg:max-[1201px]:left-0 lg:max-[1201px]:w-[142px] lg:max-[1201px]:text-[13.54px] min-[1201px]:text-[14.44px]">
           {footerContent.copyright.map((line) => (
             <p key={line}>{line}</p>
           ))}

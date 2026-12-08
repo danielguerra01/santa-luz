@@ -19,7 +19,8 @@ export default function LogoTablet({ className = '', dark = false }) {
       // 118x95 from `lg` up; 10% smaller (106.2x85.5, same 118:95 ratio) on phones
       // (<= 430px) and another 10% (95.58x76.95) and another 5% (90.8x73.1) below 430px, anchored top-left. On tablets it follows the viewport (14.24vw wide = 116.8px at an
       // 820px iPad) between those two sizes.
-      className={`h-[77.566px] w-[96.345px] max-[430px]:h-[66.316px] max-[430px]:w-[82.374px] min-[431px]:h-[clamp(77.566px,10.3965vw,86.184px)] min-[431px]:w-[clamp(96.345px,12.9186vw,107.050px)] lg:h-[82.08px] lg:w-[101.952px] max-lg:-translate-y-[10%] shrink-0 ${className}`}
+      // 2026-12-07: +10% from `lg` up and +5% below it (phones and tablets).
+      className={`h-[69.632px] w-[86.493px] min-[431px]:h-[clamp(81.444px,10.9163vw,90.493px)] min-[431px]:w-[clamp(101.162px,13.5645vw,112.403px)] lg:h-[90.288px] lg:w-[112.147px] max-lg:-translate-y-[10%] shrink-0 ${className}`}
     />
   )
 }

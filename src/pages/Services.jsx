@@ -42,22 +42,16 @@ const CARDS = [
     // lines and throwing off every measurement below it.
     description: servicesContent.whatWeDo.cards[0].description,
     borders: { top: '-scale-x-100', bottom: '-scale-y-100' },
-    logo: { left: '16.8126%', top: '6.13cqw' },
-    titleText: { left: '54.2907%', top: '5.002cqw' },
     desc: { left: '7.8809%', top: '19.774cqw', width: '84.4133%' },
     deskWidth: 'lg:w-[460px]',
-    titleNudge: 'lg:translate-x-[6px]',
   },
   {
     title: servicesContent.whatWeDo.cards[1].title,
     // Three hard-broken lines, like Originals (it ran as two on desktop).
     description: servicesContent.whatWeDo.cards[1].description,
     borders: { top: '', bottom: '-scale-100' },
-    logo: { left: '7.0053%', top: '6.13cqw' },
-    titleText: { left: '44.4834%', top: '5.002cqw' },
     desc: { left: '7.3555%', top: '19.774cqw', width: '85.2889%' },
     deskWidth: 'lg:w-[460px]',
-    titleNudge: 'lg:translate-x-[10.6px]',
   },
 ]
 
@@ -65,7 +59,7 @@ const CARDS = [
 // ~40px a side) and 211px tall. The content keeps its 571px design box, centred
 // on the narrower card; the logo + title row is drawn 15% smaller there, the text
 // keeps the Films size, and the hand-drawn border shrinks. Below `lg` the card is the 571x289 design scaled.
-function ServiceCard({ title, description, borders, logo, titleText, desc, deskWidth, titleNudge, className = '' }) {
+function ServiceCard({ title, description, borders, desc, deskWidth, className = '' }) {
   return (
     <div className={`relative aspect-[571/289] lg:aspect-auto lg:h-[211px] w-[min(100%,571px,max(calc(60.8%_+_63.3px),calc(31.1%_+_252.2px)))] ${deskWidth} shrink-0 ${className}`}>
       <img src={cardBorder} alt="" className={`pointer-events-none absolute inset-x-0 top-0 w-full ${borders.top}`} />
@@ -75,17 +69,16 @@ function ServiceCard({ title, description, borders, logo, titleText, desc, deskW
         className={`pointer-events-none absolute inset-x-0 bottom-0 w-full ${borders.bottom}`}
       />
       <div className="absolute inset-y-0 left-0 w-full [container-type:inline-size] translate-y-[6.59%] min-[431px]:max-lg:translate-y-[11.26%] lg:translate-y-0 lg:left-1/2 lg:w-[571px] lg:-translate-x-1/2">
-      <div className={`absolute inset-x-0 top-0 lg:origin-[50%_35px] lg:scale-[0.85] ${titleNudge}`}>
+      {/* 2026-12-07: logo + title are one flex row centred in the card (they used to sit at
+          Figma's hand-placed offsets plus a desktop nudge, a few px off centre). */}
+      <div className="absolute inset-x-0 top-0 flex items-start justify-center gap-[3.601cqw] lg:origin-[50%_35px] lg:scale-[0.85]">
       <img
         src={logoPrimario}
         alt="Santa Luz"
-        className="absolute h-[10.508cqw] w-auto"
-        style={{ left: logo.left, top: logo.top, aspectRatio: '193.437/60' }}
+        className="mt-[6.13cqw] h-[10.508cqw] w-auto shrink-0"
+        style={{ aspectRatio: '193.437/60' }}
       />
-      <h2
-        className="absolute font-gambarino text-[length:7.005cqw] leading-[1.4] whitespace-nowrap text-[#4b2323]"
-        style={{ left: titleText.left, top: titleText.top }}
-      >
+      <h2 className="mt-[5.002cqw] font-gambarino text-[length:7.005cqw] leading-[1.4] whitespace-nowrap text-[#4b2323]">
         {title}
       </h2>
       </div>
@@ -480,8 +473,8 @@ export default function Services() {
           539px wide at 1024px and widens to 746px by 1280px. */}
       <section className="relative w-full px-[32px] max-[430px]:px-[24px] lg:px-[115px] xl:px-[250px] [--p:clamp(160px,calc(160px_+_0.201_*_(100vw_-_700px)),200px)] max-[699px]:[--p:clamp(140px,calc(140px_+_0.0741_*_(100vw_-_430px)),160px)] max-[430px]:[--p:117.5px] py-[var(--p)] min-[431px]:pb-[calc(var(--p)/2_-_2px)] max-[430px]:pb-0">
         {/* Thin brown dividers (tablet and desktop) between "What We Do", "How We Work" and
-            the contact block, each halfway between the content on either side; full screen width. The phone layout has its own divider under the photo. */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-[calc(var(--p)/2)] h-[2px] max-[1023px]:h-[1.5px] band-line" />
+            the contact block, each halfway between the content on either side; 150px side margins on desktop (2026-12-07), full width below `lg`. The phone layout has its own divider under the photo. */}
+        <div aria-hidden="true" className="absolute inset-x-0 lg:inset-x-[150px] top-[calc(var(--p)/2)] h-[2px] max-[1023px]:h-[1.5px] band-line" />
         {/* Lower divider removed 2026-12-03: the orange band's own edge separates now. */}
         <div ref={hwwRowRef} className="mx-auto flex w-full max-w-[1290px] flex-col items-end max-[430px]:items-start gap-[74.7px] max-[699px]:gap-[clamp(66.8px,calc(66.8px_+_0.0293_*_(100vw_-_430px)),74.7px)] max-[430px]:gap-[44.5px] min-[900px]:flex-row min-[900px]:items-start min-[900px]:justify-between min-[900px]:gap-0">
           <img
@@ -509,10 +502,10 @@ export default function Services() {
           icon (scaled to 180px, art flush with the margin) sits above 40px text. On desktop
           the band ends 200px below the button, then 300px of black before the
           footer; below `lg` the footer's own 170px rule applies. */}
-      <section ref={bandRef} className="band-static w-full bg-[#f75737] px-[32px] max-[430px]:px-[24px] pt-[108px] pb-0 lg:px-[75px] max-[1279px]:pt-[111.072px] max-[699px]:pt-[clamp(96.096px,calc(96.096px_+_0.055672_*_(100vw_-_430px)),111.072px)] max-[430px]:pt-[61.36px] max-[1023px]:pb-[102.528px] max-[699px]:pb-[clamp(88.704px,calc(88.704px_+_0.051389_*_(100vw_-_430px)),102.528px)] max-[430px]:pb-[56.64px] lg:max-[1279px]:pt-[99.15px] lg:max-[1279px]:pb-[101.25px] min-[1280px]:pb-[118px]">
+      <section ref={bandRef} className="band-static w-full bg-[#f75737] px-[32px] max-[430px]:px-[24px] pt-[108px] pb-0 lg:px-[75px] max-[1279px]:pt-[111.072px] max-[699px]:pt-[clamp(96.096px,calc(96.096px_+_0.055672_*_(100vw_-_430px)),111.072px)] max-[430px]:pt-[61.36px] max-[1023px]:pb-[102.528px] max-[699px]:pb-[clamp(88.704px,calc(88.704px_+_0.051389_*_(100vw_-_430px)),102.528px)] max-[430px]:pb-[56.64px] lg:max-[1279px]:pt-[72.29px] lg:max-[1279px]:pb-[70.13px] min-[1280px]:pt-[78.73px] min-[1280px]:pb-[81.72px]">
         <div className="mx-auto flex w-full max-w-[1290px] flex-col items-start gap-16 max-[1023px]:gap-[65.6px] max-[699px]:gap-[clamp(65.6px,calc(77.4px_-_0.0437_*_(100vw_-_430px)),77.4px)] max-[430px]:gap-[39px] lg:flex-row lg:items-end lg:justify-between lg:gap-0">
           <div className="flex flex-col items-start lg:w-[68.6%]">
-            <p ref={textRef} className="w-[calc(100%_-_clamp(0px,calc(0.0815_*_(100vw_-_430px)),22px))] max-w-[811px] lg:w-full lg:max-w-none font-space-grotesk text-[42px] max-[1023px]:text-[32px] max-[699px]:text-[28px] lg:text-[min(3.2vw,51.2px)] lg:leading-[1.17] leading-[1.4] max-[430px]:text-[32.8px] max-[430px]:leading-[1.1] max-[430px]:tracking-[-0.02em] max-[430px]:font-[450] font-normal text-[#fff6e7]">
+            <p ref={textRef} className="w-[calc(100%_-_clamp(0px,calc(0.0815_*_(100vw_-_430px)),22px))] max-w-[811px] lg:w-full lg:max-w-none font-space-grotesk text-[42px] max-[1023px]:text-[32px] max-[699px]:text-[28px] lg:text-[min(calc(3.2vw_-_1px),50.2px)] lg:leading-[1.17] leading-[1.4] max-[430px]:text-[32.8px] max-[430px]:leading-[1.1] max-[430px]:tracking-[-0.02em] max-[430px]:font-[450] font-normal text-[#fff6e7]">
               {servicesContent.contactBand.text}
             </p>
             <Link
@@ -529,12 +522,12 @@ export default function Services() {
             ref={handsRef}
             src={iconManos}
             alt=""
-            className="band-art h-[220px] w-[220px] shrink-0 lg:-mr-[44px] max-[1023px]:order-first max-[1023px]:-ml-[30.24px] max-[1023px]:h-[151.2px] max-[1023px]:w-[151.2px] max-[699px]:-ml-[clamp(25.2px,calc(25.2px_+_0.018648_*_(100vw_-_430px)),30.24px)] max-[699px]:h-[clamp(126px,calc(126px_+_0.09333_*_(100vw_-_430px)),151.2px)] max-[699px]:w-[clamp(126px,calc(126px_+_0.09333_*_(100vw_-_430px)),151.2px)] max-[430px]:h-[107.1px] max-[430px]:w-[107.1px] max-[430px]:-ml-[21.42px]"
+            className="band-art h-[220px] w-[220px] lg:h-[209px] lg:w-[209px] shrink-0 lg:-mr-[41.8px] max-[1023px]:order-first max-[1023px]:-ml-[30.24px] max-[1023px]:h-[151.2px] max-[1023px]:w-[151.2px] max-[699px]:-ml-[clamp(25.2px,calc(25.2px_+_0.018648_*_(100vw_-_430px)),30.24px)] max-[699px]:h-[clamp(126px,calc(126px_+_0.09333_*_(100vw_-_430px)),151.2px)] max-[699px]:w-[clamp(126px,calc(126px_+_0.09333_*_(100vw_-_430px)),151.2px)] max-[430px]:h-[107.1px] max-[430px]:w-[107.1px] max-[430px]:-ml-[21.42px]"
           />
         </div>
       </section>
 
-      <div className="h-[165.6px] max-[430px]:h-[61.3px] lg:h-[160px]" />
+      <div className="h-[165.6px] max-[430px]:h-[61.3px] lg:h-[144px]" />
 
       <Footer />
     </div>

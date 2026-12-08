@@ -110,7 +110,11 @@ function useScrollColorWash(backgroundColors, textColors) {
         if (window.innerWidth <= 430 && i !== lastIndex && creditEls[i]) {
           trigger = creditEls[i].getBoundingClientRect().top
         }
-        if (trigger <= 0) activeIndex = Math.min(i + 1, backgroundColors.length - 1)
+        // Desktop, scrolling back up (2026-12-07): once the color has moved past
+        // this project, don't switch back until its thumbnail is well in view (the
+        // same point at 40% of the screen), not just peeking under the header.
+        const returnLine = window.innerWidth >= 1024 && activeIndexRef.current > i ? window.innerHeight * 0.4 : 0
+        if (trigger <= returnLine) activeIndex = Math.min(i + 1, backgroundColors.length - 1)
       })
       // On a tall enough viewport, the page can run out of room to scroll
       // before the last thumbnail's midpoint ever reaches the top — the
@@ -222,7 +226,7 @@ function FilmSection({ title, description, director, imageSide, video, vimeo, po
         // (170 -> 136 on desktop, all breakpoints scaled the same), then 5% more on 2026-12-03
         // (136 -> 129.2; the top padding too, 96 -> 91.2); the last project
         // keeps the original distance to the footer.
-        isLast ? 'pb-[clamp(119px,calc(119px_+_(100vw_-_430px)_*_0.0382),136px)] max-[430px]:pb-[72.35px] lg:max-[1201px]:pb-[clamp(144.5px,calc(144.5px_+_(100vw_-_1024px)_*_0.09659),161.5px)] min-[1201px]:pb-[170px]' : 'pb-[clamp(90.44px,calc(90.44px_+_(100vw_-_430px)_*_0.029032),103.36px)] max-[430px]:pb-[54.986px] lg:max-[1201px]:pb-[clamp(109.82px,calc(109.82px_+_(100vw_-_1024px)_*_0.073407),122.74px)] min-[1201px]:pb-[129.2px]'
+        isLast ? 'pb-[clamp(119px,calc(119px_+_(100vw_-_430px)_*_0.0382),136px)] max-[430px]:pb-[72.35px] lg:max-[1201px]:pb-[clamp(144.5px,calc(144.5px_+_(100vw_-_1024px)_*_0.09659),161.5px)] min-[1201px]:pb-[170px]' : 'pb-[clamp(90.44px,calc(90.44px_+_(100vw_-_430px)_*_0.029032),103.36px)] max-[430px]:pb-[54.986px] lg:max-[1201px]:pb-[clamp(98.84px,calc(98.84px_+_(100vw_-_1024px)_*_0.066066),110.47px)] min-[1201px]:pb-[116.28px]'
       } ${
         // Header is position:absolute (overlays content, doesn't push it down —
         // see Header.jsx), and renders ~153px tall. Without compensating, the
@@ -230,7 +234,7 @@ function FilmSection({ title, description, director, imageSide, video, vimeo, po
         // Same fix About/Contact already apply to their own first section.
         isFirst
           ? 'pt-[197.7px] max-[430px]:pt-[168.6px] lg:pt-[213.54px]'
-          : 'max-[430px]:pt-[38.817px] pt-[clamp(63.84px,calc(63.84px_+_(100vw_-_430px)_*_0.020501),72.96px)] lg:max-[1201px]:pt-[clamp(77.52px,calc(77.52px_+_(100vw_-_1024px)_*_0.051813),86.64px)] min-[1201px]:pt-[91.2px]'
+          : 'max-[430px]:pt-[38.817px] pt-[clamp(63.84px,calc(63.84px_+_(100vw_-_430px)_*_0.020501),72.96px)] lg:max-[1201px]:pt-[clamp(69.77px,calc(69.77px_+_(100vw_-_1024px)_*_0.046632),77.98px)] min-[1201px]:pt-[82.08px]'
       }`}
     >
       {overlay}
