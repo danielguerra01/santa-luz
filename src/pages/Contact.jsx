@@ -207,7 +207,7 @@ export default function Contact() {
               // email-link + form block is replaced by this two-line message,
               // in the exact spot and style the original heading occupied —
               // not a small note appended below the button.
-              <h1 className="font-gambarino text-[30px] leading-[1.4] lg:leading-[1.15] text-[#4b2323] max-[428px]:mt-[calc(180.22px_-_0.3457em)] max-[428px]:mb-[calc(20.8px_-_0.3143em)] max-[430px]:text-[min(30px,calc((100vw_-_48px)_/_13.1))] min-[430px]:max-[470px]:text-[min(30px,calc((100vw_-_64px)_/_13.1))] max-[470px]:tracking-[-0.0075em] max-[470px]:whitespace-nowrap lg:text-[38px]">
+              <h1 className="font-gambarino text-[30px] leading-[1.4] lg:leading-[1.15] text-[#4b2323] max-[428px]:mt-[calc(180.22px_-_0.3457em)] max-[428px]:mb-[calc(20.8px_-_0.3143em)] max-[430px]:text-[min(30px,calc((100vw_-_48px)_/_13.1))] min-[430px]:max-[470px]:text-[min(30px,calc((100vw_-_64px)_/_13.1))] max-[470px]:tracking-[-0.0075em] text-balance lg:text-[38px]">
                 {contactContent.success[0]}
                 <br />
                 {contactContent.success[1]}
