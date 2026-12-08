@@ -35,7 +35,8 @@ jobs:
       # Upload over SSH (rsync) instead of FTP: Hostinger's FTP server reset the data
       # connection from GitHub's servers (ECONNRESET), and SSH is encrypted end to end.
       # The server's host key is pinned in the SSH_KNOWN_HOSTS secret (not trusted blindly).
-      # Nothing is deleted on the server: the videos in video/ and api/config.php stay as they are.
+      # Nothing is deleted on the server: the videos (video/*.mp4) and api/config.php stay as they are.
+      # The posters in video/ are uploaded like any other image.
       - name: Upload to Hostinger (rsync over SSH)
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -55,6 +56,6 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           rsync -rltz --human-readable --stats \
-            --exclude 'video/' --exclude 'api/config.php' \
+            --exclude 'video/*.mp4' --exclude 'api/config.php' \
             -e "ssh -p $SSH_PORT -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
             ./dist/ "$SSH_USER@$SSH_HOST:$SSH_REMOTE_DIR"
