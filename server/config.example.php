@@ -32,4 +32,10 @@ return [
     // The From address on outgoing notification emails — for SMTP auth to
     // succeed this normally has to match smtp_username exactly.
     'from_email' => 'hello@santaluzfilms.com',
+
+    // --- Private inbox page (/api/admin.php): the user and password the client signs
+    // in with. Use a long password that is not used anywhere else (12+ characters,
+    // without ' or \). Without these two lines the page stays closed.
+    'admin_user' => 'santaluz',
+    'admin_password' => '',
 ];

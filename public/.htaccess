@@ -7,6 +7,10 @@ RewriteCond %{HTTP_HOST} ^www\.santaluzfilms\.com$ [NC]
 RewriteRule ^(.*)$ https://santaluzfilms.com/$1 [R=301,L]
 
 RewriteRule ^index\.html$ - [L]
+
+# Each page has its own HTML (own title and description for search engines and link previews).
+RewriteRule ^(films|services|about|contact)/?$ $1.html [L]
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.html [L]
@@ -24,7 +28,7 @@ RewriteRule . /index.html [L]
   <FilesMatch "\.(mp4)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
-  <FilesMatch "^index\.html$">
+  <FilesMatch "^(index|films|services|about|contact)\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

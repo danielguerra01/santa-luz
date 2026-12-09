@@ -24,7 +24,7 @@ export default function Footer() {
         />
       </div>
 
-      <h2 className="mx-auto order-3 max-[675px]:order-5 mt-[16.2px] max-[465px]:mt-[calc(28px_-_0.3457em)] max-[465px]:mb-[calc(64.5px_-_0.3143em)] max-[430px]:mt-[calc(23.8px_-_0.3457em)] max-[430px]:mb-[calc(80.11px_-_0.3143em)] max-[465px]:text-[min(29.75px,calc((100vw_-_64px)_/_10.567))] max-[430px]:text-[min(23.8px,calc((100vw_-_64px)_/_13.209))] max-w-[684px] text-center font-gambarino text-[29.75px] leading-[1.4] text-[#4b2323] lg:max-[1201px]:mt-[23.2px] lg:text-[34px] min-[1201px]:mt-[33.2px]">
+      <h2 className="mx-auto order-3 max-[675px]:order-5 mt-[16.2px] max-[465px]:mt-[calc(28px_-_0.3457em)] max-[465px]:mb-[calc(64.5px_-_0.3143em)] max-[430px]:mt-[calc(23.8px_-_0.3457em)] max-[430px]:mb-[calc(80.11px_-_0.3143em)] max-[465px]:text-[min(29.75px,calc((100vw_-_64px)_/_10.567))] max-[430px]:text-[min(23.8px,calc((100vw_-_64px)_/_13.209))] max-w-[684px] text-center font-gambarino text-[29.75px] leading-[1.4] text-[#4b2323] lg:max-[1201px]:mt-[22.04px] lg:text-[34px] min-[1201px]:mt-[31.54px]">
         {footerContent.tagline[0]} <br className="hidden max-[675px]:inline" />{footerContent.tagline[1]}
       </h2>
 
@@ -83,14 +83,14 @@ export default function Footer() {
             href={footerContent.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-[-3px] flex flex-col items-center min-[1201px]:items-end"
+            className="group mb-[-3px] flex flex-col items-center min-[1201px]:items-end"
           >
             <span className="-mb-[2px]">{footerContent.instagramLabel}</span>
-            <img src={instagramUnderline} alt="" className="mt-1 h-[3px] w-[89px]" />
+            <img src={instagramUnderline} alt="" className="mt-1 h-[3px] w-[89px] origin-top transition-transform duration-100 ease-in group-hover:scale-y-[1.3333]" />
           </a>
-          <a href={`mailto:${footerContent.email}`} className="flex flex-col items-center min-[1201px]:items-end">
+          <a href={`mailto:${footerContent.email}`} className="group flex flex-col items-center min-[1201px]:items-end">
             <span className="-mb-[2px]">{footerContent.email}</span>
-            <img src={emailUnderline} alt="" className="mt-[6px] h-[3px] w-[222px]" />
+            <img src={emailUnderline} alt="" className="mt-[6px] h-[3px] w-[222px] origin-top transition-transform duration-100 ease-in group-hover:scale-y-[1.3333]" />
           </a>
         </div>
       </div>

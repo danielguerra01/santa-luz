@@ -9,6 +9,9 @@ import messageDefault from '../assets/Contact/Desktop/States/message-default-v2.
 // 2026-12-07: at rest the outlines are thinner (thick stretches halved); hovering brings back the *Default art.
 import emailThin from '../assets/Contact/Desktop/States/email-default-thin.svg'
 import messageThin from '../assets/Contact/Desktop/States/message-default-thin.svg'
+// Hover: halfway between the thin outline and the full-weight one (shown when clicked).
+import emailMid from '../assets/Contact/Desktop/States/email-default-mid.svg'
+import messageMid from '../assets/Contact/Desktop/States/message-default-mid.svg'
 import messageHover from '../assets/Contact/Desktop/States/message-hover-v2.svg'
 import messageSelected from '../assets/Contact/Desktop/States/message-selected-v2.svg'
 import contactContent from '../content/contact.json'
@@ -20,13 +23,13 @@ const FIELD_ASSETS = {
   // Name is now as long as Email (550x63), so it borrows Email's pill art, like
   // Organization does. The old 345x63 name-*-v2.svg art is no longer imported;
   // backups/Contact.before-name-width.jsx has the previous version.
-  name: { thin: emailThin, default: emailDefault, hover: emailHover, selected: emailSelected },
-  email: { thin: emailThin, default: emailDefault, hover: emailHover, selected: emailSelected },
+  name: { thin: emailThin, mid: emailMid, default: emailDefault, hover: emailHover, selected: emailSelected },
+  email: { thin: emailThin, mid: emailMid, default: emailDefault, hover: emailHover, selected: emailSelected },
   // Figma's "Organization / Company" field (node 1283:11824) reuses the
   // exact same pill border art as Email — same 550×63 shape, no dedicated
   // asset of its own.
-  organization: { thin: emailThin, default: emailDefault, hover: emailHover, selected: emailSelected },
-  message: { thin: messageThin, default: messageDefault, hover: messageHover, selected: messageSelected },
+  organization: { thin: emailThin, mid: emailMid, default: emailDefault, hover: emailHover, selected: emailSelected },
+  message: { thin: messageThin, mid: messageMid, default: messageDefault, hover: messageHover, selected: messageSelected },
 }
 
 // Figma's full "Field V2" component set (node 1026:1251): Default/Hover/Selected
@@ -50,14 +53,12 @@ function FormField({ fieldKey, type = 'text', width, tabletWidth = width, height
   // full weight on hover or when clicked, never filled (the orange "selected" art
   // is only for a malformed email).
   const usingSelectedArt = invalid === 'format' || focused
-  const fieldSvg =
-    invalid === 'format'
-      ? assets.selected
-      : focused
-        ? assets.hover
-        : hovered
-          ? assets.default
-          : assets.thin
+  const fieldSvg = invalid === 'format' ? assets.selected : assets.thin
+  // Hover and click: a medium-weight, then the full-weight outline fade in over the thin
+  // one (a short ease-in, 0.1s); when the mouse leaves or the field loses focus they go
+  // away at once.
+  const hoverArt = hovered && fieldSvg === assets.thin
+  const focusArt = focused && fieldSvg === assets.thin
 
   const errorMessage =
     invalid === 'blank' ? contactContent.errors.required : invalid === 'format' ? contactContent.errors.invalidEmail : null
@@ -98,6 +99,18 @@ function FormField({ fieldKey, type = 'text', width, tabletWidth = width, height
         </p>
       )}
       <img src={fieldSvg} alt="" className="absolute inset-0 size-full" />
+      <img
+        src={assets.mid}
+        alt=""
+        aria-hidden="true"
+        className={`absolute inset-0 size-full ${hoverArt ? 'opacity-100 transition-opacity duration-100 ease-in' : 'opacity-0'}`}
+      />
+      <img
+        src={assets.hover}
+        alt=""
+        aria-hidden="true"
+        className={`absolute inset-0 size-full ${focusArt ? 'opacity-100 transition-opacity duration-100 ease-in' : 'opacity-0'}`}
+      />
       {usingSelectedArt && !value && (
         <div className={`animate-caret-blink absolute top-[17px] h-[30px] w-px bg-[#4b2323] left-[24.5px] lg:left-[30px] ${textarea ? '' : 'max-[430px]:top-[14.8px] max-[430px]:h-[20px]'}`} />
       )}
@@ -221,7 +234,7 @@ export default function Contact() {
                 </h1>
                 <a
                   href={`mailto:${contactContent.email}`}
-                  className="mt-[11.4px] max-[428px]:mt-0 lg:mt-[7.8px] font-space-grotesk text-[18px] lg:text-xl leading-[1.6] font-[450] text-[#4b2323] transition-colors hover:text-[#4b2323]/60"
+                  className="block w-fit mt-[11.4px] max-[428px]:mt-0 lg:mt-[7.8px] font-space-grotesk text-[18px] lg:text-xl leading-[1.6] font-[450] text-[#4b2323] transition-colors hover:text-[#4b2323]/80"
                 >
                   {contactContent.email}
                 </a>

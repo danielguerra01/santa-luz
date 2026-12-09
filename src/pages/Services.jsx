@@ -474,7 +474,7 @@ export default function Services() {
       <section className="relative w-full px-[32px] max-[430px]:px-[24px] lg:px-[115px] xl:px-[250px] [--p:clamp(160px,calc(160px_+_0.201_*_(100vw_-_700px)),200px)] max-[699px]:[--p:clamp(140px,calc(140px_+_0.0741_*_(100vw_-_430px)),160px)] max-[430px]:[--p:117.5px] py-[var(--p)] min-[431px]:pb-[calc(var(--p)/2_-_2px)] max-[430px]:pb-0">
         {/* Thin brown dividers (tablet and desktop) between "What We Do", "How We Work" and
             the contact block, each halfway between the content on either side; 150px side margins on desktop (2026-12-07), full width below `lg`. The phone layout has its own divider under the photo. */}
-        <div aria-hidden="true" className="absolute inset-x-0 lg:inset-x-[150px] top-[calc(var(--p)/2)] h-[2px] max-[1023px]:h-[1.5px] band-line" />
+        <div aria-hidden="true" className="absolute inset-x-0 lg:inset-x-[150px] top-[calc(var(--p)/2)] h-[2px] lg:h-[3px] max-[1023px]:h-[1.5px] band-line" />
         {/* Lower divider removed 2026-12-03: the orange band's own edge separates now. */}
         <div ref={hwwRowRef} className="mx-auto flex w-full max-w-[1290px] flex-col items-end max-[430px]:items-start gap-[74.7px] max-[699px]:gap-[clamp(66.8px,calc(66.8px_+_0.0293_*_(100vw_-_430px)),74.7px)] max-[430px]:gap-[44.5px] min-[900px]:flex-row min-[900px]:items-start min-[900px]:justify-between min-[900px]:gap-0">
           <img

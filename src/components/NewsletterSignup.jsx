@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import inputDefault from '../assets/newsletter-input.svg'
 // 2026-12-07: at rest the outline is thinner (thick stretches halved); hovering brings back inputDefault.
 import inputThin from '../assets/newsletter-input-thin.svg'
+import inputMid from '../assets/newsletter-input-mid.svg' // hover: halfway to the full-weight outline (shown when clicked)
 import inputHover from '../assets/newsletter-input-hover.svg'
 import inputSelected from '../assets/newsletter-input-selected.svg'
 import arrowDefault from '../assets/newsletter-arrow-default.svg'
@@ -35,11 +36,12 @@ export default function NewsletterSignup() {
       ? inputHover
       : invalid === 'format'
         ? inputSelected
-        : focused
-          ? inputHover // clicked: the outline stays brown (only the arrow turns orange, below)
-          : hovered
-            ? inputDefault
-            : inputThin
+        : inputThin
+  // Hover and click: a medium-weight, then the full-weight outline fade in over the thin
+  // one (a short ease-in, 0.1s); when the mouse leaves or the field loses focus they go
+  // away at once. The outline stays brown when clicked (only the arrow turns orange).
+  const hoverArt = hovered && inputBg === inputThin
+  const focusArt = focused && inputBg === inputThin
 
 
   const errorMessage =
@@ -112,6 +114,18 @@ export default function NewsletterSignup() {
         </p>
       )}
       <img src={inputBg} alt="" className="absolute inset-0 size-full" />
+      <img
+        src={inputMid}
+        alt=""
+        aria-hidden="true"
+        className={`absolute inset-0 size-full ${hoverArt ? 'opacity-100 transition-opacity duration-100 ease-in' : 'opacity-0'}`}
+      />
+      <img
+        src={inputHover}
+        alt=""
+        aria-hidden="true"
+        className={`absolute inset-0 size-full ${focusArt ? 'opacity-100 transition-opacity duration-100 ease-in' : 'opacity-0'}`}
+      />
       <input
         type="text"
         name="website"
